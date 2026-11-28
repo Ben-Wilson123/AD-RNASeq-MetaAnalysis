@@ -1,0 +1,29 @@
+
+# macOS
+.DS_Store
+
+# R temporary files
+.Rhistory
+.RData
+.RDataTmp
+.Rproj.user/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large downloaded GEO data
+data/raw/
+data/interim/
+
+# Large processed analysis files
+data/processed/
+
+# Logs and temporary files
+*.log
+
+# RStudio
+.Rproj.user/
