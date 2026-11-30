@@ -1,0 +1,7 @@
+"fname"	"url"
+"GSE268609_Aggregated_atac_fragments.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268609/suppl//GSE268609_Aggregated_atac_fragments.tsv.gz"
+"GSE268609_barcodes.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268609/suppl//GSE268609_barcodes.tsv.gz"
+"GSE268609_features.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268609/suppl//GSE268609_features.tsv.gz"
+"GSE268609_matrix.mtx.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268609/suppl//GSE268609_matrix.mtx.gz"
+"GSE268609_recall_peaks.bed.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268609/suppl//GSE268609_recall_peaks.bed.gz"
+"GSE268609_seurat_object.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268609/suppl//GSE268609_seurat_object.rds"

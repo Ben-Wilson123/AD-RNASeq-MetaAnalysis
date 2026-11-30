@@ -1,0 +1,2 @@
+"GSE"	"title"	"summary"	"overall_design"	"type"	"submission_date"	"last_update_date"	"pubmed_id"	"contact_institute"	"organisms"	"number_of_samples"	"number_of_platforms"	"platform_accessions"
+"GSE188280"	"Single Cell RNA-Seq of normal and AMD eyes"	"Single Cell RNA-Seq of normal and AMD eyes"	"Normal and Age-related macular degeneration"	"Expression profiling by high throughput sequencing"	"Nov 05 2021"	"Jul 07 2022"	"35784369"	"University of Pennsylvania"	"Homo sapiens"	12	1	"GPL16791"

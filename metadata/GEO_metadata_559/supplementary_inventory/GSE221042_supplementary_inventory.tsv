@@ -1,0 +1,5 @@
+"fname"	"url"
+"GSE221042_RAW.tar"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221042/suppl//GSE221042_RAW.tar"
+"GSE221042_data.mtx.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221042/suppl//GSE221042_data.mtx.gz"
+"GSE221042_genes.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221042/suppl//GSE221042_genes.csv.gz"
+"GSE221042_sample_annotations.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221042/suppl//GSE221042_sample_annotations.csv.gz"

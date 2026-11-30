@@ -1,0 +1,5 @@
+"fname"	"url"
+"GSE226602_rna_lognorm_expression.rds.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE226nnn/GSE226602/suppl//GSE226602_rna_lognorm_expression.rds.gz"
+"GSE226602_rna_raw_counts.rds.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE226nnn/GSE226602/suppl//GSE226602_rna_raw_counts.rds.gz"
+"GSE226602_tcr_contigs_merged.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE226nnn/GSE226602/suppl//GSE226602_tcr_contigs_merged.csv.gz"
+"GSE226602_tcr_paired_clonotypes_merged.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE226nnn/GSE226602/suppl//GSE226602_tcr_paired_clonotypes_merged.csv.gz"

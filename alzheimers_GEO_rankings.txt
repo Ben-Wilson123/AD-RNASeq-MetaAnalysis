@@ -1,0 +1,311 @@
+ALZHEIMER'S DISEASE GEO DATASET CANDIDATE RANKINGS
+Source inventory: user-provided gds_result.txt (559 GEO Series records)
+Prepared: 18 November 2026
+
+PURPOSE
+Prioritize human post-mortem brain transcriptomic GEO datasets for an AD-versus-control
+differential-expression project, with a primary target population of donors aged 65+.
+
+IMPORTANT INTERPRETATION
+These are PRIORITY RANKINGS FOR METADATA SCREENING, not a claim that every entry
+meets the final inclusion criteria. The supplied GEO export gives study-level summaries
+and sample counts, but generally does not establish that every donor is 65+, that every
+sample is an independent donor, or that two accessions contain independent cohorts.
+Those points must be checked in each GEO sample record / publication before analysis.
+
+The ranks consider: (1) human post-mortem brain relevance, (2) direct AD pathology or
+diagnosis versus control comparison, (3) modality fit, (4) apparent cohort size, and
+(5) availability of count/matrix data. Age >=65 and cohort independence remain
+unverified unless explicitly noted.
+
+============================================================
+RANKING 1 — BULK RNA-SEQ / SORTED-CELL BULK RNA-SEQ
+============================================================
+
+1. GSE261050 — Transcriptome study of Alzheimer's disease on post-mortem human brain
+   Export: 101 samples. Post-mortem bulk RNA-seq from insula and anterior cingulate
+   cortex; 60 donors spanning canonical AD neuropathology. Large cohort and clear
+   post-mortem bulk design. The primary study appears to model pathology/clinical
+   domains across a spectrum rather than a simple binary AD/control contrast.
+   Verify donor ages, pathology strata, repeated regions per donor, and raw/processed
+   count availability. HIGH screening priority; binary contrast may need defining.
+
+2. GSE159699 — An integrated multi-omics approach identifies epigenetic alterations
+   associated with Alzheimer's disease (RNA-seq)
+   Export: 30 samples. Human post-mortem brain RNA-seq with AD, older controls, and
+   young controls; GEO summary describes hippocampus / lateral temporal lobe
+   (metadata wording should be reconciled). Has a useful older-control group.
+   Verify age of every donor, brain-region identity, and availability of gene counts.
+   HIGH priority.
+
+3. GSE173955 — Integrative analysis of altered genes expressed in human Alzheimer's
+   disease brain (RNA-Seq)
+   Export: 18 samples. Human AD brain RNA-seq and transcriptome-array work in the
+   same study. Potentially useful independent bulk cohort. Verify tissue region,
+   donor age, sample-level diagnosis, and whether samples overlap with any other
+   accession from the same project. HIGH priority.
+
+4. GSE184942 — Transcriptomic analysis of the hippocampus in Alzheimer's disease
+   Export: 10 samples. Human hippocampal RNA-seq comparing AD and healthy controls.
+   Relevant tissue and direct comparison, but small cohort. Verify all ages >=65,
+   sample-level counts, and whether the study has enough biological replicates for
+   a stable within-study DE analysis. HIGH-to-MODERATE priority.
+
+5. GSE53697 — RNAseq in Alzheimer's Disease patients
+   Export: 17 samples. Human brain RNA-seq with control and advanced AD samples.
+   Potential direct bulk comparison. GEO summary alone does not settle region,
+   donor age, or whether all samples are independent. MODERATE-to-HIGH priority.
+
+6. GSE146639 — Bulk and single cell sequencing of human microglia from post-mortem
+   AD CNS tissue
+   Export: 189 samples. Contains a bulk microglia component as well as single-cell
+   data. The bulk component is sorted/cell-enriched microglia, not whole-tissue bulk.
+   Useful as a distinct microglial analysis; do not treat its bulk and single-cell
+   components as independent donor cohorts. Verify age and donor-level group sizes.
+   MODERATE priority for a cell-enriched bulk stratum.
+
+7. GSE174367 — Single-nucleus chromatin accessibility and transcriptomic
+   characterization of Alzheimer's Disease
+   Export: 230 samples. GEO explicitly describes bulk RNA-seq as well as single-
+   nucleus RNA-seq and ATAC-seq. Include only the bulk RNA-seq component in this
+   ranking. It is a multi-omic project; establish which samples are bulk and whether
+   they are independent of other accessions. MODERATE priority.
+
+8. GSE163877 — Simultaneous sequencing of coding and non-coding RNA from patients
+   with Alzheimer's disease
+   Export: 7 samples. Human post-mortem middle temporal gyrus; 3 AD and 4 controls.
+   Processed count table is available, but the cohort is very small and uses a
+   modified Ion Torrent protocol. Potential external comparison, not a strong
+   standalone meta-analysis contributor. MODERATE-to-LOW priority.
+
+9. GSE153873 — An integrated multi-omics approach identifies epigenetic alterations
+   associated with Alzheimer's disease (RNA-seq with ERCC spike-in)
+   Export: 30 samples. Related to GSE159699 and likely shares the same project /
+   donor set or a closely overlapping sample set. Treat as an alternate assay or
+   technical companion until sample-level overlap is resolved. DO NOT count as an
+   independent cohort alongside GSE159699 without proof of non-overlap.
+   LOW independent-replication priority; potentially useful for technical sensitivity.
+
+10. GSE140841 — Subtle changes in brain expression modules in Alzheimer's disease
+    TREM2 carriers compared to non-carriers
+    Export: 133 samples. Potentially relevant human brain expression dataset, but
+    the central contrast involves TREM2 carrier status rather than a clean AD versus
+    unaffected-control comparison. Use only if metadata supports a suitable AD
+    contrast and the assay is compatible with the bulk RNA-seq analysis.
+    SECONDARY / contrast-dependent.
+
+11. GSE110731 — Epigenetic dysregulation of enhancers in neurons is associated with
+    Alzheimer's disease pathology and cognitive
+    Export: 25 samples. Neuron-focused epigenetic/transcriptomic study candidate.
+    Confirm that the relevant series component is bulk RNA-seq (rather than only
+    chromatin profiling), and verify post-mortem status, diagnosis, age, and counts.
+    SECONDARY pending assay verification.
+
+12. GSE266459 — Rewired m6A methylation of promoter antisense RNAs in Alzheimer's
+    disease regulates neuronal gene expression
+    Export: 28 samples. Potentially useful molecular follow-up, but the title indicates
+    an RNA-modification / regulatory study; verify that it contains an appropriate
+    genome-wide bulk RNA-seq expression matrix and a direct AD-control comparison.
+    SECONDARY pending assay and contrast verification.
+
+Bulk ranking notes:
+- GSE159699 and GSE153873 are related; do not double-count.
+- GSE146639 is microglia-enriched/sorted-cell bulk, so analyze separately from
+  whole-tissue bulk if possible.
+- GSE174367 has multiple assay modalities; isolate the true bulk RNA-seq samples.
+- GSE163877 is very small and uses a distinct protocol.
+- GSE261050 has a large donor cohort but a pathology-spectrum design, not necessarily
+  a simple case-control contrast.
+- GSE48350 is NOT RNA-seq (it is microarray); reserve it for separate platform
+  validation, not the DESeq2 bulk RNA-seq pool.
+
+============================================================
+RANKING 2 — SINGLE-CELL / SINGLE-NUCLEUS RNA-SEQ
+============================================================
+
+1. GSE263468 — Molecular Signatures of Resilience to Alzheimer's Disease in
+   Neocortical Layer 4 Neurons
+   GEO summary: approximately 500,000 nuclei from 46 post-mortem donors, with
+   no/low, intermediate, and high AD pathology groups across three cortical regions.
+   Strong donor-level scale and explicit post-mortem human brain design. The main
+   contrast is pathology/resilience rather than necessarily clinical AD dementia
+   versus healthy controls. Verify ages and donor/region structure. HIGH priority.
+
+2. GSE174367 — Single-nucleus chromatin accessibility and transcriptomic
+   characterization of Alzheimer's Disease
+   Export: 230 samples. Human post-mortem brain single-nucleus RNA-seq plus ATAC-seq,
+   with processed cell metadata and expression matrices. Broad cell-type coverage.
+   Verify donor ages, sample counts by diagnosis, and donor overlap with related
+   publications/accessions. HIGH priority.
+
+3. GSE214637 — Single nucleus multiomics identifies ZEB1 and MAFB as candidate
+   regulators of Alzheimer's disease-specific cis regulatory elements
+   Export: 48 samples. Human post-mortem single-nucleus multi-omics. Useful for
+   cell-type-specific expression and regulatory analysis. Verify exact donor counts,
+   age distribution, tissue regions, and whether the RNA component has usable
+   count matrices. HIGH priority.
+
+4. GSE160936 — Diverse human astrocyte and microglial transcriptional responses to
+   Alzheimer's pathology
+   Export: 24 samples. Human post-mortem single-nucleus/cell-type expression study
+   focused on astrocytes and microglia. Good match to cell-type-specific AD questions.
+   Verify age >=65, donor-level group sizes, and exact assay type. HIGH priority.
+
+5. GSE167490 — Single nuclei transcriptomic profiling of human astrocytes and
+   oligodendrocytes in Alzheimer's disease I
+   Export: 17 samples. Human post-mortem, age-matched AD and non-symptomatic
+   comparison described in the study summary. Strong biological relevance, but
+   "age-matched" does not establish that all donors are >=65. Verify ages and
+   donor-level replication. HIGH priority.
+
+6. GSE188545 — A single-cell atlas of human brain middle temporal gyrus reveals
+   sex-specific and cell-type-specific gene expression regulation in Alzheimer's
+   disease
+   Export: 12 samples. Human post-mortem middle temporal gyrus; AD and age-matched
+   controls. Relevant cell-type atlas and processed expression matrices are available.
+   Small donor cohort; verify age cutoff and number of donors per group. HIGH priority.
+
+7. GSE243292 — Single-nucleus RNA sequencing of dorsolateral prefrontal cortex from
+   normal, pathological aging, and Alzheimer's disease human brains
+   Export: 15 samples. Human brain single-nucleus dataset with normal aging,
+   pathological aging, and AD groups. Useful for separating pathological aging
+   from AD. Verify donor ages, diagnosis definitions, and sample-level replication.
+   HIGH-to-MODERATE priority.
+
+8. GSE342635 — HypoAD: volumetric and single-cell analysis reveals changes in the
+   human hypothalamus in aging and Alzheimer's disease
+   Export: 42 samples. Human hypothalamus atlas with aging and AD groups and a large
+   cell/nucleus resource. Potentially valuable, but hypothalamus is a distinct brain
+   region and age/group strata must be checked carefully. MODERATE-to-HIGH priority.
+
+9. GSE146639 — Bulk and single cell sequencing of human microglia from post-mortem
+   AD CNS tissue
+   Export: 189 samples. Human post-mortem microglia dataset with single-cell data.
+   Strong cell-type-specific relevance. Bulk and single-cell components share project
+   context and may share donors; do not count the two modalities as independent
+   cohorts. Verify ages and AD/control donor numbers. MODERATE-to-HIGH priority.
+
+10. GSE199243 — A Single-Cell Transcriptome Atlas of Glia Diversity in the Human
+    Hippocampus across the Lifespan and in Alzheimer's disease
+    Export: 13 samples. Human hippocampal glial atlas across aging and AD. Relevant
+    region and cell types; verify whether the AD and age-matched control donor
+    subsets meet the 65+ cutoff and have sufficient donors. MODERATE-to-HIGH priority.
+
+11. GSE147528 — Molecular characterization of selectively vulnerable neurons in
+    Alzheimer's Disease
+    Export: 20 samples. Neuron-focused human AD study. Verify whether the series
+    contains single-cell/single-nucleus RNA-seq or another assay, and confirm
+    post-mortem status, age, donor groups, and count availability before inclusion.
+    MODERATE; assay verification required.
+
+12. GSE138852 — A single-cell atlas of the human cortex reveals drivers of
+    transcriptional changes in Alzheimer's disease
+    Export: 8 samples. Human cortex single-cell atlas with AD-related expression.
+    Small dataset; verify age and donor-level group sizes. MODERATE-to-LOW priority.
+
+13. GSE175814 — Single cell RNA sequencing analysis of human Alzheimer's disease
+    brain samples reveal neuronal and glial specific
+    Export: 4 samples. Directly relevant human AD brain single-cell study, but very
+    small sample count. May be useful for qualitative/pathway comparison, not a
+    robust standalone differential-expression cohort. LOW priority.
+
+14. GSE222494 — Single-nucleus RNA sequencing demonstrates an autosomal dominant
+    Alzheimer's disease profile and possible mechanisms of disease protection
+    Export: 27 samples. Includes autosomal-dominant / PSEN1-related AD context and
+    sporadic AD/control groups. Familial AD should not be pooled automatically with
+    late-onset sporadic AD. Use a separately defined sporadic subset only if sample
+    metadata permits. MODERATE, separate stratum.
+
+15. GSE272082 — Single-nucleus multiomics reveals the regulatory programs in three
+    brain regions of sporadic early-onset Alzheimer's Disease
+    Human post-mortem multi-region dataset, but explicitly early-onset AD. This
+    conflicts with the older-donor focus and should not enter the primary 65+ pool.
+    Keep as a separate early-onset comparison. LOW for primary analysis.
+
+16. GSE287652 — Cell-type specific profiling of human entorhinal cortex at the onset
+    of Alzheimer's disease neuropathology [scRNA-seq]
+    Export: 10 samples. Relevant human entorhinal cortex cell-type dataset, but
+    designed around onset of neuropathology and may include preclinical / pathology
+    strata rather than a conventional AD-dementia case-control contrast. Related to
+    GSE287651; do not count both as independent without donor-overlap checks.
+    SECONDARY.
+
+17. GSE308007 — Spatial and single cell transcriptomics in the human Entorhinal
+    Cortex across diverse risk of Alzheimer's disease
+    Export: 31 samples. Post-mortem human entorhinal cortex single-nucleus plus
+    spatial work, but donors were selected without AD diagnosis or widespread
+    neurodegeneration and compared by APOE risk allele. This is an AD-risk study,
+    not an AD-versus-control differential-expression cohort. Exclude from primary
+    AD case-control analysis; useful for risk biology only.
+
+18. GSE350921 — Tau A152T risk variant drives distinct cell type transcriptional
+    signatures in AD and PSP
+    Export: 28 samples. Post-mortem human snRNA-seq including AD, PSP, and
+    age-matched controls, with a specific MAPT variant focus. Potentially relevant,
+    but variant/PSP contrasts complicate a general AD comparison. Use only after
+    isolating appropriate AD and control groups and verifying ages. SECONDARY.
+
+19. GSE327289 — Cerebrovascular Single-Nucleus RNA-Seq Reveals Heat Shock
+    Activation and Vascular Remodeling in Alzheimer's Disease and Primary Tauopathies
+    Export: 76 samples. Post-mortem human vascular-cell single-nucleus study with AD,
+    other tauopathies, and controls. Useful for a vascular-cell-specific AD analysis;
+    isolate AD/control donors and verify age and raw/processed matrix availability.
+    SECONDARY.
+
+20. GSE331288 — Genomic and epigenomic insights into Purkinje and granule neurons
+    in Alzheimer's disease and related dementia using single-nucleus multiome analysis
+    Export: 52 samples. Human cerebellar cell-type multiome candidate. The study
+    includes AD and related dementia; separate AD from other diagnoses and verify
+    donor age, post-mortem status, and RNA matrix availability. SECONDARY.
+
+Single-cell ranking notes:
+- GSE263468, GSE174367, and GSE214637 are substantial resources, but donor count
+  and nuclei count are not interchangeable. The donor is the biological replicate.
+- GSE146639 is microglia-focused and has both bulk and single-cell components.
+- GSE222494 includes autosomal-dominant AD; do not pool familial and sporadic AD
+  without a prespecified rationale.
+- GSE272082 is early-onset AD and does not fit the 65+ primary population.
+- GSE308007 is an APOE-risk study in donors without AD diagnosis; it is not an
+  AD-versus-control cohort.
+- GSE287651 and GSE287652 are related components and must be checked for overlap.
+
+============================================================
+RECOMMENDED SCREENING TIERS
+============================================================
+
+FIRST PASS — request and inspect sample-level GEO metadata for:
+Bulk: GSE261050, GSE159699, GSE173955, GSE184942, GSE53697, GSE146639,
+      GSE174367, GSE163877.
+Single-cell/nucleus: GSE263468, GSE174367, GSE214637, GSE160936, GSE167490,
+                    GSE188545, GSE243292, GSE342635, GSE146639, GSE199243.
+
+SECOND PASS — retain only studies where the relevant AD and control donors:
+- are human;
+- are post-mortem brain tissue;
+- meet the pre-specified age rule (ideally every donor >=65; if not, retain a
+  clearly defined >=65 subset only when group sizes remain adequate);
+- have an appropriate AD-versus-control or explicitly defined pathology contrast;
+- have usable gene-level count data or a documented route to raw data;
+- have donor identity recorded so repeated regions/samples can be modelled correctly.
+
+COHORT INDEPENDENCE
+Build a donor crosswalk using GSM accessions, donor/sample identifiers, publication
+supplements, BioProject/SRA identifiers, and study author information. Treat related
+GEO accessions as one cohort until independence is established. Do not count multiple
+brain regions, libraries, cell types, or assay modalities from one donor as independent
+biological replicates.
+
+ANALYSIS DESIGN
+1. Run bulk DE independently within each eligible study; do not concatenate raw counts
+   from unrelated studies into one DESeq2 model.
+2. Keep whole-tissue bulk and sorted-cell bulk in separate strata where possible.
+3. Run single-cell/single-nucleus DE using donor-aware pseudobulk by cell type.
+4. Meta-analyze study-level effect sizes within comparable tissue regions / cell types.
+5. Compare bulk and single-cell findings as parallel analyses and assess cross-modality
+   convergence; do not merge their raw count matrices.
+6. Keep microarray datasets such as GSE48350 in a separate validation analysis.
+
+CURRENT LIMITATION
+This ranking uses the supplied GEO export plus selected GEO record checks. It is not a
+completed sample-level demographic audit. No dataset should be labelled "age >=65
+eligible" until the individual donor ages and diagnosis groups have been checked.

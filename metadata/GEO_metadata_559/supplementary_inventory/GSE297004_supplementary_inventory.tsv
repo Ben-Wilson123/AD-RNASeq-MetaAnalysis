@@ -1,0 +1,6 @@
+"fname"	"url"
+"GSE297004_Embedding_harmony.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297004/suppl//GSE297004_Embedding_harmony.rds"
+"GSE297004_Embedding_pca.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297004/suppl//GSE297004_Embedding_pca.rds"
+"GSE297004_Embedding_umap.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297004/suppl//GSE297004_Embedding_umap.rds"
+"GSE297004_counts_all_neurons.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297004/suppl//GSE297004_counts_all_neurons.rds"
+"GSE297004_metadata_all_neurons.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297004/suppl//GSE297004_metadata_all_neurons.rds"

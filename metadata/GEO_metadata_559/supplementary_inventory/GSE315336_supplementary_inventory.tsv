@@ -1,0 +1,4 @@
+"fname"	"url"
+"GSE315336_gene_count.txt.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315336/suppl//GSE315336_gene_count.txt.gz"
+"GSE315336_gene_fpkm.txt.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315336/suppl//GSE315336_gene_fpkm.txt.gz"
+"GSE315336_gene_fpkm_group.txt.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315336/suppl//GSE315336_gene_fpkm_group.txt.gz"

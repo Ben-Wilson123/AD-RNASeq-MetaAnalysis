@@ -1,0 +1,37 @@
+SINGLE-CELL GEO ELIGIBILITY REVIEW
+==================================
+
+Total candidates: 30 
+
+Original modality distribution:
+
+Single-cell/single-nucleus 
+                        30 
+
+Priority tier distribution:
+
+Tier 1 - strong sample-level evidence                Tier 2 - high priority 
+                                    3                                    23 
+                 Tier 3 - investigate 
+                                    4 
+
+Expression category distribution:
+
+      10x matrix candidate Potential matrix - inspect        Raw-count candidate 
+                         3                         20                          7 
+
+Biological conflict flags:
+
+FALSE  TRUE 
+   14    16 
+
+Review batches:
+
+ 1  2  3 
+10 10 10 
+
+Output files:
+/Users/illusorymist/Desktop/HDS_Computing_Final/GEO_count_data_screening/candidate_prioritization/single_cell_eligibility_review.tsv 
+/Users/illusorymist/Desktop/HDS_Computing_Final/GEO_count_data_screening/candidate_prioritization/single_cell_batches 
+
+No expression data were downloaded.

@@ -1,0 +1,5 @@
+"fname"	"url"
+"GSE181279_RAW.tar"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE181nnn/GSE181279/suppl//GSE181279_RAW.tar"
+"GSE181279_barcodes.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE181nnn/GSE181279/suppl//GSE181279_barcodes.tsv.gz"
+"GSE181279_features.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE181nnn/GSE181279/suppl//GSE181279_features.tsv.gz"
+"GSE181279_matrix.mtx.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE181nnn/GSE181279/suppl//GSE181279_matrix.mtx.gz"

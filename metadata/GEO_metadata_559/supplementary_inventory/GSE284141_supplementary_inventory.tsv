@@ -1,0 +1,5 @@
+"fname"	"url"
+"GSE284141_Farrell_barcodes.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE284nnn/GSE284141/suppl//GSE284141_Farrell_barcodes.tsv.gz"
+"GSE284141_Farrell_features.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE284nnn/GSE284141/suppl//GSE284141_Farrell_features.tsv.gz"
+"GSE284141_Farrell_matrix.mtx.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE284nnn/GSE284141/suppl//GSE284141_Farrell_matrix.mtx.gz"
+"GSE284141_Farrell_seurat_object.rds.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE284nnn/GSE284141/suppl//GSE284141_Farrell_seurat_object.rds.gz"

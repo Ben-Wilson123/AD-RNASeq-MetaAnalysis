@@ -1,0 +1,34 @@
+"GSE"	"GSM"	"title"	"source_name_ch1"	"organism_ch1"	"characteristics_ch1"	"molecule_ch1"	"description"	"supplementary_file"
+"GSE303823"	"GSM9136557"	"ADD_4"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Alzheimer's disease"	"polyA RNA"	"Library name: ADD_4"	NA
+"GSE303823"	"GSM9136558"	"ADD_5"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Alzheimer's disease"	"polyA RNA"	"Library name: ADD_5"	NA
+"GSE303823"	"GSM9136559"	"ADD_6"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Alzheimer's disease"	"polyA RNA"	"Library name: ADD_6"	NA
+"GSE303823"	"GSM9136560"	"ADD_7"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Alzheimer's disease"	"polyA RNA"	"Library name: ADD_7"	NA
+"GSE303823"	"GSM9136561"	"CTRL_4"	"brain"	"Homo sapiens"	"tissue: brain | disease group: control"	"polyA RNA"	"Library name: CTRL_4"	NA
+"GSE303823"	"GSM9136562"	"CTRL_5"	"brain"	"Homo sapiens"	"tissue: brain | disease group: control"	"polyA RNA"	"Library name: CTRL_5"	NA
+"GSE303823"	"GSM9136563"	"CTRL_6"	"brain"	"Homo sapiens"	"tissue: brain | disease group: control"	"polyA RNA"	"Library name: CTRL_6"	NA
+"GSE303823"	"GSM9136564"	"CTRL_7"	"brain"	"Homo sapiens"	"tissue: brain | disease group: control"	"polyA RNA"	"Library name: CTRL_7"	NA
+"GSE303823"	"GSM9136565"	"DLB_2"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Dementia with Lewy bodies"	"polyA RNA"	"Library name: DLB_2"	NA
+"GSE303823"	"GSM9136566"	"DLB4"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Dementia with Lewy bodies"	"polyA RNA"	"Library name: DLB4"	NA
+"GSE303823"	"GSM9136567"	"DLB_5"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Dementia with Lewy bodies"	"polyA RNA"	"Library name: DLB_5"	NA
+"GSE303823"	"GSM9136568"	"DLB_6"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Dementia with Lewy bodies"	"polyA RNA"	"Library name: DLB_6"	NA
+"GSE303823"	"GSM9136569"	"DLB_7"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Dementia with Lewy bodies"	"polyA RNA"	"Library name: DLB_7"	NA
+"GSE303823"	"GSM9136570"	"DLB8"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Dementia with Lewy bodies"	"polyA RNA"	"Library name: DLB8"	NA
+"GSE303823"	"GSM9136571"	"PDD1"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Parkinson's disease"	"polyA RNA"	"Library name: PDD1"	NA
+"GSE303823"	"GSM9136572"	"PDD2"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Parkinson's disease"	"polyA RNA"	"Library name: PDD2"	NA
+"GSE303823"	"GSM9136573"	"PDD4"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Parkinson's disease"	"polyA RNA"	"Library name: PDD4"	NA
+"GSE303823"	"GSM9136574"	"PDD5"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Parkinson's disease"	"polyA RNA"	"Library name: PDD5"	NA
+"GSE303823"	"GSM9136575"	"PDD7"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Parkinson's disease"	"polyA RNA"	"Library name: PDD7"	NA
+"GSE303823"	"GSM9136576"	"PDD9"	"brain"	"Homo sapiens"	"tissue: brain | disease group: Parkinson's disease"	"polyA RNA"	"Library name: PDD9"	NA
+"GSE221365"	"GSM6859115"	"C140, hippocampus, NovaSeq"	"Brain (hippocampus)"	"Homo sapiens"	"tissue: Brain (hippocampus) | cell type: diverse brain cell types | disease: Autosomal dominant Alzheimer's Disease | genotype: PSEN1 E280A | treatment: no treatment | Sex: female | donor: C140"	"polyA RNA"	"C140_c12 | 10X Genomics | Visium Spatial Gene Expression"	NA
+"GSE221365"	"GSM6859116"	"C140, hippocampus, MiSeq"	"Brain (hippocampus)"	"Homo sapiens"	"tissue: Brain (hippocampus) | cell type: diverse brain cell types | disease: Autosomal dominant Alzheimer's Disease | genotype: PSEN1 E280A | treatment: no treatment | Sex: female | donor: C140"	"polyA RNA"	"C140_c12 | 10X Genomics | Visium Spatial Gene Expression"	NA
+"GSE221365"	"GSM6859117"	"C363, hippocampus, NovaSeq"	"Brain (hippocampus)"	"Homo sapiens"	"tissue: Brain (hippocampus) | cell type: diverse brain cell types | disease: Autosomal dominant Alzheimer's Disease | genotype: PSEN1 E280A | treatment: no treatment | Sex: female | donor: C363"	"polyA RNA"	"C363_c12 | 10X Genomics | Visium Spatial Gene Expression"	NA
+"GSE221365"	"GSM6859118"	"C363, hippocampus, MiSeq"	"Brain (hippocampus)"	"Homo sapiens"	"tissue: Brain (hippocampus) | cell type: diverse brain cell types | disease: Autosomal dominant Alzheimer's Disease | genotype: PSEN1 E280A | treatment: no treatment | Sex: female | donor: C363"	"polyA RNA"	"C363_c12 | 10X Genomics | Visium Spatial Gene Expression"	NA
+"GSE221365"	"GSM6859119"	"C364, hippocampus, NovaSeq"	"Brain (hippocampus)"	"Homo sapiens"	"tissue: Brain (hippocampus) | cell type: diverse brain cell types | disease: Healthy Control | treatment: no treatment | Sex: male | donor: C364"	"polyA RNA"	"C364_c12 | 10X Genomics | Visium Spatial Gene Expression"	NA
+"GSE221365"	"GSM6859120"	"C364, hippocampus, MiSeq"	"Brain (hippocampus)"	"Homo sapiens"	"tissue: Brain (hippocampus) | cell type: diverse brain cell types | disease: Healthy Control | treatment: no treatment | Sex: male | donor: C364"	"polyA RNA"	"C364_c12 | 10X Genomics | Visium Spatial Gene Expression"	NA
+"GSE221365"	"GSM6859121"	"C363, frontal pole, NovaSeq"	"Brain (frontal cortex)"	"Homo sapiens"	"tissue: Brain (frontal cortex) | cell type: diverse brain cell types | disease: Autosomal dominant Alzheimer's Disease | genotype: PSEN1 E280A | treatment: no treatment | Sex: female | donor: C363"	"polyA RNA"	"C363_c1 | 10X Genomics | Visium Spatial Gene Expression"	NA
+"GSE221365"	"GSM6859122"	"C364, frontal pole, NovaSeq"	"Brain (frontal cortex)"	"Homo sapiens"	"tissue: Brain (frontal cortex) | cell type: diverse brain cell types | disease: Healthy Control | treatment: no treatment | Sex: male | donor: C364"	"polyA RNA"	"C364_c1 | 10X Genomics | Visium Spatial Gene Expression"	NA
+"GSE286627"	"GSM8729907"	"NBB_AD52_SPG"	"Brain"	"Homo sapiens"	"tissue: Brain | cell line: primary | cell type: Microglia | disease state: Alzheimer's Disease"	"nuclear RNA"	"Library name: NBB_AD52_SPG"	NA
+"GSE286627"	"GSM8729908"	"NBB_AD52_HIP"	"Brain"	"Homo sapiens"	"tissue: Brain | cell line: primary | cell type: Microglia | disease state: Alzheimer's Disease"	"nuclear RNA"	"Library name: NBB_AD52_HIP"	NA
+"GSE286627"	"GSM8729909"	"NBB_AD53_HIP"	"Brain"	"Homo sapiens"	"tissue: Brain | cell line: primary | cell type: Microglia | disease state: Alzheimer's Disease"	"nuclear RNA"	"Library name: NBB_AD53_HIP"	NA
+"GSE286627"	"GSM8729910"	"NBB_AD34_HIP"	"Brain"	"Homo sapiens"	"tissue: Brain | cell line: primary | cell type: Microglia | disease state: Alzheimer's Disease"	"nuclear RNA"	"Library name: NBB_AD34_HIP"	NA
+"GSE286627"	"GSM8729911"	"NBB_C11_AG"	"Brain"	"Homo sapiens"	"tissue: Brain | cell line: primary | cell type: Microglia | disease state: Normal"	"nuclear RNA"	"Library name: NBB_C11_AG"	NA

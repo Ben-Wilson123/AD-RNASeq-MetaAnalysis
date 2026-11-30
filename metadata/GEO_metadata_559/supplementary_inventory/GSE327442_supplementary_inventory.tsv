@@ -1,0 +1,5 @@
+"fname"	"url"
+"GSE327442_RAW.tar"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327442/suppl//GSE327442_RAW.tar"
+"GSE327442_basak_snRNA_seurat.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327442/suppl//GSE327442_basak_snRNA_seurat.rds"
+"GSE327442_meta_snRNA_allcells_seurat.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327442/suppl//GSE327442_meta_snRNA_allcells_seurat.rds"
+"GSE327442_meta_snRNA_neurons_seurat.rds"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327442/suppl//GSE327442_meta_snRNA_neurons_seurat.rds"

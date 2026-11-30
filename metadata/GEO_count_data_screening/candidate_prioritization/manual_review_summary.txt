@@ -1,0 +1,38 @@
+GEO MANUAL ELIGIBILITY REVIEW
+=============================
+
+Total candidates: 41 
+
+Candidates by modality:
+
+                      Bulk Single-cell/single-nucleus 
+                        11                         30 
+
+Candidates by review batch:
+                            
+                              1  2  3
+  Bulk                       10  1  0
+  Single-cell/single-nucleus 10 10 10
+
+Priority tier distribution:
+
+Tier 1 - strong sample-level evidence                Tier 2 - high priority 
+                                    3                                    29 
+                 Tier 3 - investigate 
+                                    9 
+
+Expression category distribution:
+
+           10x matrix candidate Normalized-expression candidate      Potential matrix - inspect 
+                              3                               2                              24 
+            Raw-count candidate 
+                             12 
+
+Biological conflict flags:
+
+FALSE  TRUE 
+   16    25 
+
+Output files:
+/Users/illusorymist/Desktop/HDS_Computing_Final/GEO_count_data_screening/candidate_prioritization/manual_eligibility_review.tsv 
+/Users/illusorymist/Desktop/HDS_Computing_Final/GEO_count_data_screening/candidate_prioritization/review_batches 

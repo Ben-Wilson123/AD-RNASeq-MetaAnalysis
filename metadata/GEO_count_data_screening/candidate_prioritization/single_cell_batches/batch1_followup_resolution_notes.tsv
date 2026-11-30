@@ -1,0 +1,7 @@
+"GSE"	"preliminary_status"	"reason"
+"GSE138852"	"Investigate"	"Check covariates for donor identities and library pooling; series summary and design report different individual counts."
+"GSE222494"	"Include"	"Postmortem frontal cortex snRNA-seq; 8 controls, 8 ADAD, and 8 sporadic AD donors reported."
+"GSE284141"	"Include"	"Postmortem frontal cortex snRNA-seq; retain DS-AD and EOAD as separate groups."
+"GSE303823"	"Investigate"	"Postmortem prefrontal cortex snRNA-seq; 4 AD and 4 controls reported, but inspect available donor-level annotations and RDS usability later."
+"GSE286627"	"Investigate"	"AD microglial snRNA-seq; GSM metadata suggests 3 AD donors and 1 control donor."
+"GSE221365"	"Exclude from main sc/snRNA set"	"Spatial transcriptomics companion dataset; overlaps donors with GSE222494."

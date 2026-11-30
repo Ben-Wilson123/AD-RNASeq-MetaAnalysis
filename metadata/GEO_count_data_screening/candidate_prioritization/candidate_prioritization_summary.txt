@@ -1,0 +1,103 @@
+============================================
+GEO CANDIDATE PRIORITIZATION SUMMARY
+============================================
+
+Total original studies: 559 
+Candidate studies: 104 
+
+Screening decision distribution:
+
+    Include Investigate 
+          7          97 
+
+Priority tier distribution:
+
+Tier 1 - strong sample-level evidence                Tier 2 - high priority 
+                                    7                                    68 
+                 Tier 3 - investigate 
+                                   29 
+
+Modality distribution:
+
+                      Bulk             Mixed - verify Single-cell/single-nucleus 
+                        11                          6                         35 
+          Unclear - verify 
+                        52 
+
+Expression category distribution:
+
+           10x matrix candidate Normalized-expression candidate      Potential matrix - inspect 
+                              4                              14                              45 
+            Raw-count candidate 
+                             41 
+
+Biological evidence coverage:
+Human sample evidence: 104 
+Brain sample evidence: 93 
+Postmortem sample evidence: 23 
+AD sample evidence: 26 
+Control sample evidence: 32 
+
+Studies with contradictory/model/peripheral evidence: 61 
+
+Candidate file categories:
+Raw-count candidates: 41 
+Normalized-expression candidates: 21 
+Potential matrix candidates: 48 
+10x matrix candidates: 5 
+
+Top 20 prioritized candidates:
+ priority_rank       GSE priority_score                         priority_tier
+             1 GSE276756             22 Tier 1 - strong sample-level evidence
+             2 GSE305454             22 Tier 1 - strong sample-level evidence
+             3 GSE173955             21 Tier 1 - strong sample-level evidence
+             4 GSE284141             21 Tier 1 - strong sample-level evidence
+             5 GSE303823             21 Tier 1 - strong sample-level evidence
+             6 GSE199258             20                Tier 2 - high priority
+             7 GSE318560             20 Tier 1 - strong sample-level evidence
+             8 GSE113524             19                Tier 2 - high priority
+             9 GSE163877             19                Tier 2 - high priority
+            10 GSE261050             19                Tier 2 - high priority
+            11 GSE138852             18 Tier 1 - strong sample-level evidence
+            12 GSE159541             18                Tier 2 - high priority
+            13 GSE190013             18                Tier 2 - high priority
+            14 GSE199715             18                Tier 2 - high priority
+            15 GSE199724             18                Tier 2 - high priority
+            16 GSE249315             18                Tier 2 - high priority
+            17 GSE261775             18                Tier 2 - high priority
+            18 GSE273787             18                Tier 2 - high priority
+            19 GSE231341             17                Tier 2 - high priority
+            20 GSE287651             17                Tier 2 - high priority
+             modality_group             expression_category
+           Unclear - verify             Raw-count candidate
+           Unclear - verify Normalized-expression candidate
+           Unclear - verify      Potential matrix - inspect
+ Single-cell/single-nucleus            10x matrix candidate
+ Single-cell/single-nucleus      Potential matrix - inspect
+           Unclear - verify             Raw-count candidate
+           Unclear - verify             Raw-count candidate
+           Unclear - verify Normalized-expression candidate
+           Unclear - verify      Potential matrix - inspect
+                       Bulk             Raw-count candidate
+ Single-cell/single-nucleus      Potential matrix - inspect
+ Single-cell/single-nucleus             Raw-count candidate
+ Single-cell/single-nucleus      Potential matrix - inspect
+           Unclear - verify             Raw-count candidate
+           Unclear - verify      Potential matrix - inspect
+           Unclear - verify             Raw-count candidate
+           Unclear - verify             Raw-count candidate
+           Unclear - verify             Raw-count candidate
+           Unclear - verify             Raw-count candidate
+                       Bulk Normalized-expression candidate
+
+============================================
+IMPORTANT INTERPRETATION
+============================================
+Priority tiers are screening aids, not confirmed
+ biological eligibility decisions.
+
+No expression files were downloaded by this script.
+
+Human postmortem brain tissue, AD/control group
+ composition, donor independence, and expression
+ file contents still require manual verification.

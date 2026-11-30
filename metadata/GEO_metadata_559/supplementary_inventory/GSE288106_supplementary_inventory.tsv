@@ -1,0 +1,5 @@
+"fname"	"url"
+"GSE288106_Lashley_barcodes.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288106/suppl//GSE288106_Lashley_barcodes.tsv.gz"
+"GSE288106_Lashley_features.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288106/suppl//GSE288106_Lashley_features.tsv.gz"
+"GSE288106_Lashley_matrix.mtx.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288106/suppl//GSE288106_Lashley_matrix.mtx.gz"
+"GSE288106_Lashley_seurat_object.rds.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288106/suppl//GSE288106_Lashley_seurat_object.rds.gz"

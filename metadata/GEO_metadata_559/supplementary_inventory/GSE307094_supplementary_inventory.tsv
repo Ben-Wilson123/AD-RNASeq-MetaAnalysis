@@ -1,0 +1,5 @@
+"fname"	"url"
+"GSE307094_cistopic_obj.pkl.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE307nnn/GSE307094/suppl//GSE307094_cistopic_obj.pkl.gz"
+"GSE307094_expression_matrix_counts.mtx.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE307nnn/GSE307094/suppl//GSE307094_expression_matrix_counts.mtx.gz"
+"GSE307094_expression_matrix_counts_barcodes.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE307nnn/GSE307094/suppl//GSE307094_expression_matrix_counts_barcodes.csv.gz"
+"GSE307094_expression_matrix_counts_genes.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE307nnn/GSE307094/suppl//GSE307094_expression_matrix_counts_genes.csv.gz"

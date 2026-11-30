@@ -1,0 +1,6 @@
+"fname"	"url"
+"GSE174367_bulkRNA_processed.rda.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE174nnn/GSE174367/suppl//GSE174367_bulkRNA_processed.rda.gz"
+"GSE174367_snATAC-seq_cell_meta.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE174nnn/GSE174367/suppl//GSE174367_snATAC-seq_cell_meta.csv.gz"
+"GSE174367_snATAC-seq_filtered_peak_bc_matrix.h5"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE174nnn/GSE174367/suppl//GSE174367_snATAC-seq_filtered_peak_bc_matrix.h5"
+"GSE174367_snRNA-seq_cell_meta.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE174nnn/GSE174367/suppl//GSE174367_snRNA-seq_cell_meta.csv.gz"
+"GSE174367_snRNA-seq_filtered_feature_bc_matrix.h5"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE174nnn/GSE174367/suppl//GSE174367_snRNA-seq_filtered_feature_bc_matrix.h5"

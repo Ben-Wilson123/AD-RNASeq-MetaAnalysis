@@ -1,0 +1,56 @@
+============================================
+COMPREHENSIVE GEO SECOND-PASS SCREENING
+============================================
+
+Study universe: 559 
+Studies reviewed: 559 
+Studies with sample metadata: 558 
+Unique GSM samples: 19546 
+
+BIOLOGICAL EVIDENCE
+--------------------------------------------
+Human sample evidence: 558 
+Brain sample evidence: 263 
+Postmortem sample evidence: 63 
+Model-system sample evidence: 308 
+AD sample evidence: 162 
+Control sample evidence: 110 
+
+MODALITY
+--------------------------------------------
+
+                                 Bulk Mixed or multiple modalities - verify 
+                                   42                                    23 
+           Single-cell/single-nucleus                      Unclear - verify 
+                                  186                                   308 
+
+EXPRESSION FILE EVIDENCE
+--------------------------------------------
+Studies with expression candidates: 253 
+Studies with raw-count candidates: 100 
+Studies with normalized-expression candidates: 65 
+Studies with potential matrices: 103 
+Studies with 10x matrix components: 10 
+
+PRELIMINARY DECISIONS
+--------------------------------------------
+
+    Exclude     Include Investigate 
+        264           7         288 
+
+POSTMORTEM STATUS
+--------------------------------------------
+
+        Mixed postmortem/model evidence - investigate 
+                                                    9 
+Model-system evidence - postmortem cohort unconfirmed 
+                                                  313 
+                     Sample-level postmortem evidence 
+                                                   54 
+           Study-level evidence only - verify samples 
+                                                   53 
+                                Unclear - investigate 
+                                                  130 
+
+OUTPUT DIRECTORY
+/Users/illusorymist/Desktop/HDS_Computing_Final/GEO_count_data_screening 

@@ -1,0 +1,6 @@
+"fname"	"url"
+"GSE163150_TEcount_cells_raw_counts_TEs_only.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE163nnn/GSE163150/suppl//GSE163150_TEcount_cells_raw_counts_TEs_only.csv.gz"
+"GSE163150_TEcount_cells_raw_counts_all.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE163nnn/GSE163150/suppl//GSE163150_TEcount_cells_raw_counts_all.csv.gz"
+"GSE163150_TElocal_cells_raw_counts_TEs_only.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE163nnn/GSE163150/suppl//GSE163150_TElocal_cells_raw_counts_TEs_only.csv.gz"
+"GSE163150_TElocal_cells_raw_counts_all.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE163nnn/GSE163150/suppl//GSE163150_TElocal_cells_raw_counts_all.csv.gz"
+"GSE163150_featurecounts_matrix.txt.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE163nnn/GSE163150/suppl//GSE163150_featurecounts_matrix.txt.gz"

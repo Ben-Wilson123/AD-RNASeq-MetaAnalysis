@@ -1,0 +1,6 @@
+"fname"	"url"
+"GSE214979_atac_fragments.tsv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214979/suppl//GSE214979_atac_fragments.tsv.gz"
+"GSE214979_atac_fragments.tsv.gz.tbi.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214979/suppl//GSE214979_atac_fragments.tsv.gz.tbi.gz"
+"GSE214979_cell_metadata.csv.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214979/suppl//GSE214979_cell_metadata.csv.gz"
+"GSE214979_filtered_feature_bc_matrix.h5"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214979/suppl//GSE214979_filtered_feature_bc_matrix.h5"
+"GSE214979_unfiltered_feature_bc_matrix.h5"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214979/suppl//GSE214979_unfiltered_feature_bc_matrix.h5"

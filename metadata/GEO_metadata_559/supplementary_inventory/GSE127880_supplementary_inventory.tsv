@@ -1,0 +1,5 @@
+"fname"	"url"
+"GSE127880_TMM_normalized_CountsPerMillion.txt.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127880/suppl//GSE127880_TMM_normalized_CountsPerMillion.txt.gz"
+"GSE127880_TMM_normalized_CountsPerMillion_siRNA_treatment.txt.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127880/suppl//GSE127880_TMM_normalized_CountsPerMillion_siRNA_treatment.txt.gz"
+"GSE127880_TMM_normalized_TPMCounts.txt.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127880/suppl//GSE127880_TMM_normalized_TPMCounts.txt.gz"
+"GSE127880_TMM_normalized_TPMCounts_siRNA_treatment.txt.gz"	"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE127nnn/GSE127880/suppl//GSE127880_TMM_normalized_TPMCounts_siRNA_treatment.txt.gz"
