@@ -1,0 +1,76 @@
+DESeq2 INPUT PREPARATION REPORT: GSE53697
+========================================================================
+Created UTC: 2026-12-05T21:35:32.950550+00:00
+
+Source matrix: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/AD Datasets/GSE53697/counts/GSE53697_RNAseq_AD.txt.gz
+Source manifest: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/scripts/data_cleaning/QC/sample_metadata/manifests/GSE53697_sample_manifest.csv
+
+Analysis role: SENSITIVITY
+Primary samples exported: 17
+Excluded samples: 0
+Diagnosis groups: {'AD': 9, 'Control': 8}
+
+Source matrix dimensions: (19185, 36)
+Exported count dimensions: (19185, 18)
+Gene identifier column: GeneID
+Source fractional values: 46308
+Rounding applied: True
+
+PRIMARY DESIGN DIAGNOSTIC
+------------------------------------------------------------------------
+Formula: ~ condition
+Complete cases: 17/17
+Missing by variable: {'condition': 0}
+Rank: 2
+Columns: 2
+Residual df: 15
+Status: PASS: full rank
+Approved: False
+
+SENSITIVITY DESIGN DIAGNOSTICS
+------------------------------------------------------------------------
+No sensitivity designs configured.
+
+TECHNICAL VALIDATION
+------------------------------------------------------------------------
+PASS: count_file_exists
+PASS: metadata_file_exists
+PASS: design_config_exists
+PASS: gene_annotations_file_exists
+PASS: count_metadata_sample_order_match
+PASS: sample_ids_unique
+PASS: gene_ids_unique
+PASS: counts_numeric
+PASS: counts_nonnegative
+PASS: counts_integer
+PASS: both_conditions_present
+PASS: metadata_sample_count_matches
+PASS: primary_donor_ids_complete
+PASS: primary_donor_ids_unique
+
+Technical status: PASS
+Overall status: REVIEW_REQUIRED
+
+REVIEW ITEMS
+------------------------------------------------------------------------
+- Primary design not explicitly approved
+- Study has provisional, sensitivity, or exploratory designation
+- 46308 source fractional values were rounded
+- Accession/provenance discrepancy remains unresolved. Use as a sensitivity dataset, not unquestioned primary evidence.
+
+PROVENANCE
+------------------------------------------------------------------------
+Fractional values approved for separate nearest-integer rounding. Cited paper reports GSE53699, while the matrix under review is GSE53697.
+
+STUDY NOTES
+------------------------------------------------------------------------
+Accession/provenance discrepancy remains unresolved. Use as a sensitivity dataset, not unquestioned primary evidence.
+
+OUTPUT FILES
+------------------------------------------------------------------------
+counts.tsv.gz
+metadata.tsv
+design_config.json
+excluded_samples.tsv
+preparation_report.txt
+gene_annotations.tsv

@@ -1,0 +1,60 @@
+ALZHEIMER'S GEO BULK RNA-SEQ CANDIDATE SCREENING
+================================================
+
+Total studies screened: 560
+Unique accessions: 560
+
+SCREENING CATEGORY COUNTS
+-------------------------
+High-priority candidate : 0
+Potential candidate : 252
+Specialized modality : 122
+Review / unclear : 157
+Likely exclude : 29
+
+DESCRIPTION-LEVEL BIOLOGICAL EVIDENCE
+-------------------------------------
+Human evidence identified: 560
+AD relevance identified: 431
+Brain evidence identified: 439
+Postmortem confirmed in description: 41
+Model-system terminology identified: 169
+
+DESCRIPTION-LEVEL MODALITY EVIDENCE
+-----------------------------------
+Explicit RNA-seq evidence: 227
+Explicit bulk RNA-seq evidence: 21
+Specialized bulk evidence: 4
+Single-cell / single-nucleus evidence: 108
+Spatial sequencing evidence: 7
+Small-RNA sequencing evidence: 10
+Mixed modality evidence: 3
+
+DESCRIPTION-LEVEL GROUP EVIDENCE
+--------------------------------
+AD case-group evidence: 142
+Healthy-control evidence: 32
+Generic control terminology: 105
+Both AD case and healthy-control evidence: 24
+
+OUTPUT FILES
+------------
+metadata/GEO_metadata_559_clean/bulk_candidate_screening.tsv
+metadata/GEO_metadata_559_clean/bulk_candidate_shortlist.tsv
+metadata/GEO_metadata_559_clean/bulk_candidate_screening_summary.txt
+
+INTERPRETATION
+--------------
+This is a first-pass screening tool, not a final eligibility assessment.
+An Alzheimer's disease mention alone does not establish an AD case group.
+Generic control terminology does not establish cognitively healthy controls.
+Generic RNA-seq terminology does not establish bulk RNA-seq.
+Small-RNA sequencing is not treated as conventional mRNA bulk RNA-seq.
+Multi-omics terminology alone does not establish mixed RNA-sequencing modality.
+Specialized bulk approaches are retained separately from whole-tissue bulk.
+Mixed studies are retained for review of potentially separable components.
+Model-system terminology alone does not establish that a study is model-only.
+Missing evidence in abbreviated GEO descriptions is not proof of absence.
+Series Matrix availability does not establish raw integer count availability.
+All shortlisted studies require manual review of sample-level metadata,
+tissue provenance, donor diagnoses, sequencing modality, and supplementary files.

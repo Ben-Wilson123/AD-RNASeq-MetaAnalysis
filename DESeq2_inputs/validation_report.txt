@@ -1,0 +1,44 @@
+MASTER DESEQ2 INPUT PREPARATION REPORT
+============================================================================
+Created UTC: 2026-12-05T21:35:32.966612+00:00
+
+Datasets assembled: 6
+Datasets failed: 0
+Datasets skipped: 1
+
+DATASET SUMMARY
+----------------------------------------------------------------------------
+GSE125583: REVIEW_REQUIRED | 289 primary samples | ~ condition
+  Sensitivity: age_and_sex_adjusted=PASS: full rank (n=288)
+  Review: Primary design not explicitly approved; One primary sample has missing age and sex. All 289 primary samples are retained in the export. Five AD participants are younger than 65; they are retained.
+GSE159699: REVIEW_REQUIRED | 22 primary samples | ~ condition + age_years
+  Sensitivity: age_and_sex_adjusted=PASS: full rank (n=22)
+  Review: Primary design not explicitly approved; Eight young controls are excluded from the primary comparison but documented in the exclusion file. The primary design adjusts for age; sex adjustment is reserved for sensitivity analysis.
+GSE163877: REVIEW_REQUIRED | 7 primary samples | ~ condition
+  Review: Primary design not explicitly approved; Study has provisional, sensitivity, or exploratory designation; Only seven donors. Very low reported RIN and partial diagnosis/sex confounding. Exploratory interpretation. Do not treat an adjusted model as a reliable sensitivity analysis for this dataset.
+GSE261817: REVIEW_REQUIRED | 24 primary samples | ~ condition + sex
+  Sensitivity: batch_adjusted=PASS: full rank (n=24)
+  Review: Primary design not explicitly approved; Sex is balanced across diagnosis groups. Batch A contains 6 AD and 11 controls; Batch B contains 6 AD and 1 control. The single Batch B control is retained. Batch adjustment is reserved for sensitivity analysis.
+GSE313307: REVIEW_REQUIRED | 202 primary samples | ~ condition + age_years + sex + infection + sequencing_plate
+  Sensitivity: extraction_batch_adjusted=PASS: full rank (n=202)
+  Review: Primary design not explicitly approved; Study has provisional, sensitivity, or exploratory designation; 2556459 source fractional values were rounded; Infection is a central study factor. Batch and sequencing plate are identical variables; sequencing_plate is retained and batch is not separately included. Extraction batches partially confound diagnosis and are evaluated in a separate sensitivity design. Review the biological contrast and batch structure before model approval.
+GSE53697: REVIEW_REQUIRED | 17 primary samples | ~ condition
+  Review: Primary design not explicitly approved; Study has provisional, sensitivity, or exploratory designation; 46308 source fractional values were rounded; Accession/provenance discrepancy remains unresolved. Use as a sensitivity dataset, not unquestioned primary evidence.
+
+SKIPPED DATASETS
+----------------------------------------------------------------------------
+GSE184942: HOLD: donor independence and GEO-to-PTB mapping unresolved.
+
+INTERPRETATION
+----------------------------------------------------------------------------
+PASS means technical validation passed and no review items remain.
+REVIEW_REQUIRED means files were assembled, but design or
+provenance approval remains outstanding.
+FAIL means one or more technical validation checks failed.
+
+Primary and sensitivity designs are diagnostic candidates only.
+No design is approved automatically by this script.
+A sensitivity design does not replace the primary design.
+
+No original count matrices or sample manifests were modified.
+No DESeq2 models were fitted by this script.

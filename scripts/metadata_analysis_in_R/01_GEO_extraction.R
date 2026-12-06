@@ -1,24 +1,40 @@
 
 # ============================================================
-# ALZHEIMER'S DISEASE GEO METADATA EXTRACTION
+# SCRIPT 01: ALZHEIMER'S DISEASE GEO METADATA EXTRACTION
 #
-# Input:  gds_result.txt (559 GEO search results)
-# Output: Study, sample, platform, and supplementary metadata
+# Input:
+#   metadata/gds_results.txt
 #
-# Tool: GEOquery
-# Designed for: macOS / Apple Silicon / 8 GB RAM
+# Output:
+#   metadata/GEO_metadata_559_clean/
 #
-# IMPORTANT:
-# - Does NOT download expression matrices
-# - Does NOT download FASTQ files
-# - Does NOT download supplementary data files
-# - Processes one GSE at a time
-# - Can resume after interruption
+#   accession_list.tsv
+#   study_metadata.tsv
+#   sample_metadata.tsv
+#   supplementary_inventory.tsv
+#   extraction_summary.tsv
+#   logs/progress.tsv
+#   logs/errors.txt
+#   logs/session_info.txt
+#
+# DOES NOT intentionally download:
+#   - SRA / FASTQ files
+#   - GEO supplementary expression files
+#   - Series Matrix expression data
+#
+# FEATURES:
+#   - Processes one GSE at a time
+#   - Preserves original GEO annotations
+#   - One row per GSM-field-value in sample metadata
+#   - Consolidated outputs
+#   - Resumable
+#   - Replaces existing rows for a GSE on rerun
+#   - Initial three-study test
 # ============================================================
 
 
 # ============================================================
-# 1. INSTALL AND LOAD PACKAGES
+# 1. PACKAGES
 # ============================================================
 
 if (!requireNamespace("BiocManager", quietly = TRUE)) {
@@ -35,7 +51,6 @@ if (!requireNamespace("GEOquery", quietly = TRUE)) {
 
 library(GEOquery)
 
-# Increase timeout for larger GEO records
 options(timeout = 600)
 
 
@@ -43,69 +58,59 @@ options(timeout = 600)
 # 2. PROJECT SETTINGS
 # ============================================================
 
-# Input file
-input_file <- "gds_result.txt"
+input_file <- file.path(
+  "metadata",
+  "gds_result.txt"
+)
 
-# Output directory
-output_dir <- "GEO_metadata_559"
+output_dir <- file.path(
+  "metadata",
+  "GEO_metadata_559_clean"
+)
 
-# Keep downloaded SOFT files?
-# FALSE = delete after extraction to conserve storage
-# TRUE  = retain compressed SOFT files as an archive
+EXPECTED_N <- 559
 
-KEEP_SOFT_FILES <- FALSE
+# Initial test mode.
+# Change to FALSE after verifying test outputs.
 
-# Retrieve supplementary file inventories?
-# This retrieves filenames and URLs, NOT the files themselves.
+TEST_MODE <- FALSE
+
+TEST_ACCESSIONS <- c(
+  "GSE159699",
+  "GSE163877",
+  "GSE184942"
+)
 
 GET_SUPPLEMENTARY_INVENTORY <- TRUE
 
-# Pause between GEO requests (seconds)
 PAUSE_SECONDS <- 0.5
 
-# Expected number of unique accessions
-EXPECTED_N <- 559
-
 
 # ============================================================
-# 3. CREATE DIRECTORY STRUCTURE
+# 3. DIRECTORIES
 # ============================================================
 
-directories <- c(
-  "study_metadata",
-  "sample_metadata",
-  "platform_metadata",
-  "supplementary_inventory",
-  "soft_cache",
+log_dir <- file.path(
+  output_dir,
   "logs"
 )
 
 dir.create(
-  output_dir,
-  showWarnings = FALSE,
-  recursive = TRUE
+  log_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
 )
-
-for (d in directories) {
-  
-  dir.create(
-    file.path(output_dir, d),
-    showWarnings = FALSE,
-    recursive = TRUE
-  )
-  
-}
 
 
 # ============================================================
-# 4. READ AND EXTRACT GEO ACCESSIONS
+# 4. READ GEO ACCESSIONS
 # ============================================================
 
 if (!file.exists(input_file)) {
   stop(
     "Input file not found: ",
     input_file,
-    "\nSet input_file to the correct path."
+    "\nRun this script from the project root."
   )
 }
 
@@ -114,10 +119,6 @@ input_lines <- readLines(
   warn = FALSE,
   encoding = "UTF-8"
 )
-
-# Extract only explicit Series Accession entries.
-# This avoids extracting duplicate GSE identifiers
-# from FTP paths and SRA links.
 
 matches <- regmatches(
   input_lines,
@@ -141,7 +142,7 @@ accessions <- unique(
 )
 
 if (length(accessions) == 0) {
-  stop("No GEO Series accessions were found.")
+  stop("No GEO Series accessions found.")
 }
 
 message(
@@ -150,18 +151,13 @@ message(
 )
 
 if (length(accessions) != EXPECTED_N) {
-  
   warning(
     "Expected ",
     EXPECTED_N,
     " accessions but found ",
-    length(accessions),
-    ". Check the input file."
+    length(accessions)
   )
-  
 }
-
-# Preserve the accession list and search order
 
 accession_table <- data.frame(
   search_rank = seq_along(accessions),
@@ -176,15 +172,93 @@ write.table(
   row.names = FALSE
 )
 
+if (TEST_MODE) {
+
+  missing_tests <- setdiff(
+    TEST_ACCESSIONS,
+    accessions
+  )
+
+  if (length(missing_tests) > 0) {
+    stop(
+      "Test accessions missing from input: ",
+      paste(missing_tests, collapse = ", ")
+    )
+  }
+
+  accessions_to_process <- TEST_ACCESSIONS
+
+} else {
+
+  accessions_to_process <- accessions
+
+}
+
+message(
+  "Accessions selected for processing: ",
+  length(accessions_to_process)
+)
+
 
 # ============================================================
-# 5. HELPER FUNCTION: WRITE TSV
+# 5. HELPER: READ EXISTING TSV
 # ============================================================
 
-write_tsv <- function(x, filename) {
-  
+read_existing_tsv <- function(filename) {
+
+  if (!file.exists(filename)) {
+    return(NULL)
+  }
+
+  read.delim(
+    filename,
+    stringsAsFactors = FALSE,
+    check.names = FALSE,
+    quote = "\"",
+    na.strings = character()
+  )
+
+}
+
+
+# ============================================================
+# 6. HELPER: WRITE CONSOLIDATED TSV
+# ============================================================
+
+write_consolidated_tsv <- function(
+    new_data,
+    filename,
+    key_column = "GSE"
+) {
+
+  if (is.null(new_data) || nrow(new_data) == 0) {
+    return(invisible(NULL))
+  }
+
+  existing <- read_existing_tsv(filename)
+
+  if (!is.null(existing) && nrow(existing) > 0) {
+
+    existing <- existing[
+      !existing[[key_column]] %in%
+        new_data[[key_column]],
+      ,
+      drop = FALSE
+    ]
+
+    combined <- rbind(
+      existing,
+      new_data
+    )
+
+  } else {
+
+    combined <- new_data
+
+  }
+
   write.table(
-    x,
+    combined,
     file = filename,
     sep = "\t",
     quote = TRUE,
@@ -193,87 +267,68 @@ write_tsv <- function(x, filename) {
     na = "",
     fileEncoding = "UTF-8"
   )
-  
+
+  invisible(NULL)
+
 }
 
 
 # ============================================================
-# 6. PARSE GEO SOFT METADATA WITHOUT DATA TABLES
+# 7. PARSE GEO SOFT METADATA
 # ============================================================
 
 parse_soft_metadata <- function(soft_path) {
-  
-  # Open compressed or uncompressed SOFT file
-  
+
   if (grepl("\\.gz$", soft_path, ignore.case = TRUE)) {
-    
     con <- gzfile(soft_path, open = "rt")
-    
   } else {
-    
     con <- file(soft_path, open = "rt")
-    
   }
-  
+
   on.exit(close(con))
-  
-  # Current GEO entity
-  
+
   current_entity <- NA_character_
   current_accession <- NA_character_
-  
-  # Ignore expression/data tables
-  
+
   in_table <- FALSE
-  
-  # Store metadata records
-  
+
   records <- list()
   record_count <- 0L
-  
+
   repeat {
-    
+
     line <- readLines(
       con,
       n = 1,
       warn = FALSE
     )
-    
+
     if (length(line) == 0) break
-    
-    # ----------------------------------------------------
-    # Skip data tables
-    # ----------------------------------------------------
-    
+
+    # Skip SOFT data tables.
+
     if (grepl(
       "^!.*_table_begin\\s*$",
       line,
       ignore.case = TRUE
     )) {
-      
       in_table <- TRUE
       next
-      
     }
-    
+
     if (grepl(
       "^!.*_table_end\\s*$",
       line,
       ignore.case = TRUE
     )) {
-      
       in_table <- FALSE
       next
-      
     }
-    
+
     if (in_table) next
-    
-    # ----------------------------------------------------
-    # Identify GEO entity
-    # SERIES / SAMPLE / PLATFORM
-    # ----------------------------------------------------
-    
+
+    # Identify GEO entity.
+
     entity_match <- regmatches(
       line,
       regexec(
@@ -282,44 +337,38 @@ parse_soft_metadata <- function(soft_path) {
         ignore.case = TRUE
       )
     )[[1]]
-    
+
     if (length(entity_match) >= 3) {
-      
+
       current_entity <- toupper(entity_match[2])
       current_accession <- entity_match[3]
-      
+
       next
-      
+
     }
-    
-    # ----------------------------------------------------
-    # Extract metadata key/value pairs
-    # ----------------------------------------------------
-    
+
     if (!startsWith(line, "!")) next
-    
+
     delimiter <- regexpr(
       " = ",
       line,
       fixed = TRUE
     )
-    
+
     if (delimiter < 0) next
-    
+
     key <- substr(
       line,
       2,
       delimiter - 1
     )
-    
+
     value <- substr(
       line,
       delimiter + 3,
       nchar(line)
     )
-    
-    # Determine metadata category
-    
+
     key_match <- regmatches(
       key,
       regexec(
@@ -328,36 +377,31 @@ parse_soft_metadata <- function(soft_path) {
         ignore.case = TRUE
       )
     )[[1]]
-    
+
     if (length(key_match) < 3) next
-    
+
     key_entity <- toupper(key_match[2])
     field_name <- key_match[3]
-    
-    # Ensure metadata belongs to current entity
-    
+
     if (
       is.na(current_entity) ||
       current_entity != key_entity
     ) next
-    
-    # Store original metadata
-    
+
     record_count <- record_count + 1L
-    
-    records[[record_count]] <- c(
+
+    records[[record_count]] <- data.frame(
       entity = current_entity,
       accession = current_accession,
       field = field_name,
-      value = value
+      value = value,
+      stringsAsFactors = FALSE
     )
-    
+
   }
-  
-  # Convert metadata into a data frame
-  
+
   if (length(records) == 0) {
-    
+
     return(
       data.frame(
         entity = character(),
@@ -366,129 +410,69 @@ parse_soft_metadata <- function(soft_path) {
         value = character()
       )
     )
-    
+
   }
-  
-  result <- as.data.frame(
-    do.call(rbind, records),
-    stringsAsFactors = FALSE
+
+  result <- do.call(
+    rbind,
+    records
   )
-  
+
   rownames(result) <- NULL
-  
+
   result
-  
+
 }
 
 
 # ============================================================
-# 7. HELPER FUNCTION: CREATE SAMPLE-LEVEL WIDE TABLE
-# ============================================================
-
-make_sample_wide <- function(sample_metadata) {
-  
-  if (nrow(sample_metadata) == 0) {
-    return(data.frame())
-  }
-  
-  # Combine repeated metadata values for each GSM
-  
-  aggregated <- aggregate(
-    value ~ accession + field,
-    data = sample_metadata[
-      , c("accession", "field", "value")
-    ],
-    FUN = function(x) {
-      paste(unique(x), collapse = " || ")
-    }
-  )
-  
-  # Make field names suitable for R column names
-  
-  unique_fields <- unique(aggregated$field)
-  
-  field_map <- setNames(
-    make.names(unique_fields, unique = TRUE),
-    unique_fields
-  )
-  
-  aggregated$field <- unname(
-    field_map[aggregated$field]
-  )
-  
-  # Convert long format to wide format
-  
-  wide <- reshape(
-    aggregated,
-    idvar = "accession",
-    timevar = "field",
-    direction = "wide"
-  )
-  
-  names(wide) <- sub(
-    "^value\\.",
-    "",
-    names(wide)
-  )
-  
-  names(wide)[
-    names(wide) == "accession"
-  ] <- "GSM"
-  
-  rownames(wide) <- NULL
-  
-  wide
-  
-}
-
-
-# ============================================================
-# 8. HELPER FUNCTION: STUDY SUMMARY
+# 8. STUDY SUMMARY
 # ============================================================
 
 make_study_summary <- function(metadata, gse_id) {
-  
+
   get_field <- function(field) {
-    
+
     values <- metadata$value[
       metadata$entity == "SERIES" &
         metadata$field == field
     ]
-    
+
     if (length(values) == 0) {
       return(NA_character_)
     }
-    
+
     paste(
       unique(values),
       collapse = " || "
     )
-    
+
   }
-  
+
   samples <- unique(
     metadata$accession[
       metadata$entity == "SAMPLE"
     ]
   )
-  
+
   platforms <- unique(
     metadata$accession[
       metadata$entity == "PLATFORM"
     ]
   )
-  
+
   organisms <- unique(
     metadata$value[
-      metadata$field == "organism_ch1"
+      metadata$entity == "SAMPLE" &
+        metadata$field == "organism_ch1"
     ]
   )
-  
+
   organisms <- organisms[
     !is.na(organisms) &
       organisms != ""
   ]
-  
+
   data.frame(
     GSE = gse_id,
     title = get_field("title"),
@@ -511,475 +495,494 @@ make_study_summary <- function(metadata, gse_id) {
     ),
     stringsAsFactors = FALSE
   )
-  
+
 }
 
 
 # ============================================================
-# 9. PROGRESS AND ERROR LOGGING
+# 9. SAMPLE METADATA: LONG FORMAT
+# ============================================================
+
+make_sample_long <- function(sample_metadata, gse_id) {
+
+  if (nrow(sample_metadata) == 0) {
+    return(data.frame())
+  }
+
+  result <- sample_metadata[
+    ,
+    c("accession", "field", "value"),
+    drop = FALSE
+  ]
+
+  names(result)[
+    names(result) == "accession"
+  ] <- "GSM"
+
+  result$GSE <- gse_id
+
+  result <- result[
+    ,
+    c("GSE", "GSM", "field", "value"),
+    drop = FALSE
+  ]
+
+  rownames(result) <- NULL
+
+  result
+
+}
+
+
+# ============================================================
+# 10. PROGRESS AND ERROR LOGGING
 # ============================================================
 
 progress_file <- file.path(
-  output_dir,
-  "logs",
+  log_dir,
   "progress.tsv"
 )
 
 error_file <- file.path(
-  output_dir,
-  "logs",
+  log_dir,
   "errors.txt"
 )
 
-log_progress <- function(
-    gse,
-    metadata_status,
-    supplementary_status,
-    n_samples,
-    message = ""
-) {
-  
-  entry <- data.frame(
-    GSE = gse,
-    metadata_status = metadata_status,
-    supplementary_status = supplementary_status,
-    samples = n_samples,
-    timestamp = as.character(Sys.time()),
-    message = message
+get_completed_accessions <- function() {
+
+  progress <- read_existing_tsv(
+    progress_file
   )
-  
+
+  if (is.null(progress) || nrow(progress) == 0) {
+    return(character())
+  }
+
+  unique(
+    progress$GSE[
+      progress$status == "Completed"
+    ]
+  )
+
+}
+
+
+log_progress <- function(
+    gse_id,
+    status,
+    samples = NA_integer_,
+    note = ""
+) {
+
+  entry <- data.frame(
+    GSE = gse_id,
+    status = status,
+    samples = samples,
+    timestamp = as.character(Sys.time()),
+    note = note,
+    stringsAsFactors = FALSE
+  )
+
+  # Keep only the latest status per GSE.
+
+  existing <- read_existing_tsv(
+    progress_file
+  )
+
+  if (!is.null(existing) && nrow(existing) > 0) {
+
+    existing <- existing[
+      existing$GSE != gse_id,
+      ,
+      drop = FALSE
+    ]
+
+    entry <- rbind(
+      existing,
+      entry
+    )
+
+  }
+
   write.table(
     entry,
     file = progress_file,
     sep = "\t",
     quote = TRUE,
     row.names = FALSE,
-    col.names = !file.exists(progress_file),
-    append = file.exists(progress_file)
+    col.names = TRUE,
+    na = ""
   )
-  
+
 }
 
-log_error <- function(gse, message) {
-  
+
+log_error <- function(gse_id, message) {
+
   cat(
     format(Sys.time()),
-    gse,
+    "\t",
+    gse_id,
+    "\t",
     message,
     "\n",
     file = error_file,
     append = TRUE
   )
-  
+
 }
 
 
 # ============================================================
-# 10. MAIN EXTRACTION FUNCTION
+# 11. EXTRACT ONE GEO STUDY
 # ============================================================
 
-extract_geo_metadata <- function(gse_id) {
-  
-  message("\n----------------------------------------")
-  message("Processing: ", gse_id)
-  message("----------------------------------------")
-  
-  study_dir <- file.path(
-    output_dir,
-    "study_metadata"
-  )
-  
-  sample_dir <- file.path(
-    output_dir,
-    "sample_metadata"
-  )
-  
-  platform_dir <- file.path(
-    output_dir,
-    "platform_metadata"
-  )
-  
-  supp_dir <- file.path(
-    output_dir,
-    "supplementary_inventory"
-  )
-  
+extract_one_gse <- function(gse_id) {
+
+  message("\nProcessing: ", gse_id)
+
   cache_dir <- file.path(
-    output_dir,
-    "soft_cache"
+    tempdir(),
+    "GEO_metadata_SOFT"
   )
-  
-  done_file <- file.path(
-    study_dir,
-    paste0(gse_id, "_DONE.txt")
+
+  dir.create(
+    cache_dir,
+    recursive = TRUE,
+    showWarnings = FALSE
   )
-  
-  # --------------------------------------------------------
-  # RESUME: Skip completed studies
-  # --------------------------------------------------------
-  
-  if (file.exists(done_file)) {
-    
-    message("Already completed. Skipping.")
-    
-    return(invisible(NULL))
-    
-  }
-  
-  # --------------------------------------------------------
-  # A. DOWNLOAD FULL GEO SOFT RECORD
-  # --------------------------------------------------------
-  
+
+  # Download SOFT record.
+  # Parser retains metadata and skips data tables.
+
   soft_path <- GEOquery::getGEOfile(
     GEO = gse_id,
     destdir = cache_dir,
     amount = "full"
   )
-  
+
   if (
     is.null(soft_path) ||
     !file.exists(soft_path)
   ) {
-    
     stop("SOFT download failed.")
-    
   }
-  
-  message("SOFT record downloaded.")
-  
-  # --------------------------------------------------------
-  # B. EXTRACT METADATA
-  # --------------------------------------------------------
-  
+
+  on.exit(
+    unlink(soft_path),
+    add = TRUE
+  )
+
   metadata <- parse_soft_metadata(
     soft_path
   )
-  
+
   if (nrow(metadata) == 0) {
-    
     stop("No metadata could be parsed.")
-    
   }
-  
-  message(
-    "Metadata fields extracted: ",
-    nrow(metadata)
-  )
-  
-  # Split by entity
-  
+
+  # Separate metadata entities.
+
   series_metadata <- metadata[
     metadata$entity == "SERIES",
     ,
     drop = FALSE
   ]
-  
+
   sample_metadata <- metadata[
     metadata$entity == "SAMPLE",
     ,
     drop = FALSE
   ]
-  
+
   platform_metadata <- metadata[
     metadata$entity == "PLATFORM",
     ,
     drop = FALSE
   ]
-  
-  # --------------------------------------------------------
-  # C. SAVE STUDY METADATA
-  # --------------------------------------------------------
-  
-  write_tsv(
-    series_metadata,
-    file.path(
-      study_dir,
-      paste0(gse_id, "_study_metadata.tsv")
-    )
-  )
-  
-  # Save one-row study summary
-  
+
+  # Study summary.
+
   study_summary <- make_study_summary(
     metadata,
     gse_id
   )
-  
-  write_tsv(
-    study_summary,
-    file.path(
-      study_dir,
-      paste0(gse_id, "_study_summary.tsv")
-    )
-  )
-  
-  # --------------------------------------------------------
-  # D. SAVE SAMPLE METADATA
-  # --------------------------------------------------------
-  
-  write_tsv(
+
+  # Long-format sample annotations.
+
+  sample_long <- make_sample_long(
     sample_metadata,
-    file.path(
-      sample_dir,
-      paste0(gse_id, "_sample_metadata_long.tsv")
-    )
+    gse_id
   )
-  
-  sample_wide <- make_sample_wide(
-    sample_metadata
-  )
-  
-  write_tsv(
-    sample_wide,
-    file.path(
-      sample_dir,
-      paste0(gse_id, "_sample_metadata_wide.tsv")
-    )
-  )
-  
-  # --------------------------------------------------------
-  # E. SAVE PLATFORM METADATA
-  # --------------------------------------------------------
-  
-  write_tsv(
-    platform_metadata,
-    file.path(
-      platform_dir,
-      paste0(gse_id, "_platform_metadata.tsv")
-    )
-  )
-  
-  # --------------------------------------------------------
-  # F. INVENTORY SUPPLEMENTARY FILES
-  # --------------------------------------------------------
-  
-  supplementary_status <- "Not requested"
-  
+
+  # Supplementary inventory.
+
+  supplementary_table <- data.frame()
+
   if (GET_SUPPLEMENTARY_INVENTORY) {
-    
+
     supplementary <- tryCatch(
-      
+
       GEOquery::getGEOSuppFiles(
         GEO = gse_id,
         fetch_files = FALSE
       ),
-      
+
       error = function(e) {
-        
+
         log_error(
           gse_id,
           paste(
-            "Supplementary inventory:",
+            "Supplementary inventory failed:",
             e$message
           )
         )
-        
+
         NULL
-        
+
       }
-      
+
     )
-    
+
     if (!is.null(supplementary)) {
-      
-      write_tsv(
-        as.data.frame(supplementary),
-        file.path(
-          supp_dir,
-          paste0(
-            gse_id,
-            "_supplementary_inventory.tsv"
-          )
-        )
+
+      supplementary_table <- as.data.frame(
+        supplementary,
+        stringsAsFactors = FALSE
       )
-      
-      supplementary_status <- "Retrieved"
-      
-    } else {
-      
-      supplementary_status <- "Unavailable or failed"
-      
+
+      supplementary_table$filename <- rownames(
+        supplementary_table
+      )
+
+      rownames(supplementary_table) <- NULL
+
+      supplementary_table$GSE <- gse_id
+
+      supplementary_table <- supplementary_table[
+        ,
+        c(
+          "GSE",
+          "filename",
+          setdiff(
+            names(supplementary_table),
+            c("GSE", "filename")
+          )
+        ),
+        drop = FALSE
+      ]
+
     }
-    
+
   }
-  
-  # --------------------------------------------------------
-  # G. REMOVE TEMPORARY SOFT FILE
-  # --------------------------------------------------------
-  
-  if (!KEEP_SOFT_FILES) {
-    
-    unlink(soft_path)
-    
-  }
-  
-  # --------------------------------------------------------
-  # H. MARK STUDY AS COMPLETE
-  # --------------------------------------------------------
-  
-  writeLines(
-    paste(
-      "Metadata extraction completed:",
-      Sys.time()
-    ),
-    done_file
+
+  # Write consolidated outputs.
+  # Existing rows for this GSE are replaced.
+
+  write_consolidated_tsv(
+    study_summary,
+    file.path(output_dir, "study_metadata.tsv")
   )
-  
-  # Release memory
-  
+
+  if (nrow(sample_long) > 0) {
+
+    write_consolidated_tsv(
+      sample_long,
+      file.path(output_dir, "sample_metadata.tsv")
+    )
+
+  }
+
+  # Also replace prior inventory rows, including when
+  # the latest inventory is empty.
+
+  inventory_file <- file.path(
+    output_dir,
+    "supplementary_inventory.tsv"
+  )
+
+  existing_inventory <- read_existing_tsv(
+    inventory_file
+  )
+
+  if (!is.null(existing_inventory)) {
+
+    existing_inventory <- existing_inventory[
+      existing_inventory$GSE != gse_id,
+      ,
+      drop = FALSE
+    ]
+
+    if (nrow(supplementary_table) > 0) {
+
+      supplementary_table <- rbind(
+        existing_inventory,
+        supplementary_table
+      )
+
+    } else {
+
+      supplementary_table <- existing_inventory
+
+    }
+
+  }
+
+  if (
+    nrow(supplementary_table) > 0 ||
+    file.exists(inventory_file)
+  ) {
+
+    write.table(
+      supplementary_table,
+      inventory_file,
+      sep = "\t",
+      quote = TRUE,
+      row.names = FALSE,
+      col.names = TRUE,
+      na = "",
+      fileEncoding = "UTF-8"
+    )
+
+  }
+
+  # Record completion only after outputs are written.
+
+  log_progress(
+    gse_id,
+    "Completed",
+    length(unique(sample_long$GSM)),
+    "Metadata extracted"
+  )
+
+  # Release memory.
+
   rm(
     metadata,
     series_metadata,
     sample_metadata,
     platform_metadata,
-    sample_wide,
-    study_summary
+    study_summary,
+    sample_long,
+    supplementary_table
   )
-  
+
   invisible(gc())
-  
-  log_progress(
-    gse_id,
-    "Completed",
-    supplementary_status,
-    nrow(make_sample_wide(
-      read.delim(
-        file.path(
-          sample_dir,
-          paste0(
-            gse_id,
-            "_sample_metadata_long.tsv"
-          )
-        ),
-        check.names = FALSE
-      )
-    ))
-  )
-  
+
   message("Completed: ", gse_id)
-  
+
   invisible(TRUE)
-  
+
 }
 
 
 # ============================================================
-# 11. RUN ALL 559 GEO STUDIES
+# 12. RUN EXTRACTION
 # ============================================================
+
+completed_accessions <- get_completed_accessions()
+
+remaining_accessions <- setdiff(
+  accessions_to_process,
+  completed_accessions
+)
 
 message("\n========================================")
 message("STARTING GEO METADATA EXTRACTION")
-message("Total accessions: ", length(accessions))
+message("Requested: ", length(accessions_to_process))
+message("Already completed: ", length(intersect(
+  accessions_to_process,
+  completed_accessions
+)))
+message("Remaining: ", length(remaining_accessions))
 message("========================================\n")
 
-for (i in seq_along(accessions)) {
-  
-  gse_id <- accessions[i]
-  
+for (i in seq_along(remaining_accessions)) {
+
+  gse_id <- remaining_accessions[i]
+
   message(
     "\nStudy ",
     i,
     " of ",
-    length(accessions)
+    length(remaining_accessions)
   )
-  
+
   tryCatch(
-    
-    extract_geo_metadata(gse_id),
-    
+
+    extract_one_gse(gse_id),
+
     error = function(e) {
-      
+
       message(
         "FAILED: ",
         gse_id,
         " - ",
         e$message
       )
-      
+
       log_error(
         gse_id,
         e$message
       )
-      
+
       log_progress(
         gse_id,
         "Failed",
-        "Not completed",
         NA_integer_,
         e$message
       )
-      
+
     }
-    
+
   )
-  
-  # Avoid making requests too rapidly
-  
+
   Sys.sleep(PAUSE_SECONDS)
-  
+
 }
 
 
 # ============================================================
-# 12. FINAL PROJECT SUMMARY
+# 13. FINAL EXTRACTION SUMMARY
 # ============================================================
 
-done_files <- list.files(
-  file.path(output_dir, "study_metadata"),
-  pattern = "_DONE\\.txt$"
+completed_accessions <- get_completed_accessions()
+
+completed_this_run <- intersect(
+  accessions_to_process,
+  completed_accessions
 )
 
-completed <- sub(
-  "_DONE\\.txt$",
-  "",
-  done_files
-)
-
-failed <- setdiff(
-  accessions,
-  completed
+failed_accessions <- setdiff(
+  accessions_to_process,
+  completed_accessions
 )
 
 final_summary <- data.frame(
-  total_accessions = length(accessions),
-  completed = length(completed),
-  incomplete_or_failed = length(failed),
+  accessions_requested = length(accessions_to_process),
+  completed = length(completed_this_run),
+  incomplete_or_failed = length(failed_accessions),
   completion_percentage = round(
-    100 * length(completed) / length(accessions),
+    100 * length(completed_this_run) /
+      length(accessions_to_process),
     2
   )
 )
 
-write_tsv(
+write.table(
   final_summary,
-  file.path(
-    output_dir,
-    "final_extraction_summary.tsv"
-  )
+  file.path(output_dir, "extraction_summary.tsv"),
+  sep = "\t",
+  quote = TRUE,
+  row.names = FALSE
 )
-
-write_tsv(
-  data.frame(GSE = failed),
-  file.path(
-    output_dir,
-    "incomplete_accessions.tsv"
-  )
-)
-
-# Record R and package versions
 
 writeLines(
   capture.output(sessionInfo()),
-  file.path(
-    output_dir,
-    "logs",
-    "session_info.txt"
-  )
+  file.path(log_dir, "session_info.txt")
 )
 
 message("\n========================================")
 message("EXTRACTION FINISHED")
-message("Completed: ", length(completed))
-message("Incomplete: ", length(failed))
+print(final_summary)
 message("========================================")
-

@@ -1,0 +1,81 @@
+{
+  "study_accession": "GSE313307",
+  "analysis_role": "PROVISIONAL_PRIMARY",
+  "count_file": "counts.tsv.gz",
+  "metadata_file": "metadata.tsv",
+  "gene_id_column": "gene_id",
+  "sample_id_column": "sample_id",
+  "condition_column": "condition",
+  "reference_condition": "Control",
+  "comparison_condition": "AD",
+  "contrast": [
+    "condition",
+    "AD",
+    "Control"
+  ],
+  "design_formula": "~ condition + age_years + sex + infection + sequencing_plate",
+  "design_terms": [
+    "condition",
+    "age_years",
+    "sex",
+    "infection",
+    "sequencing_plate"
+  ],
+  "design_approved": false,
+  "design_approval_note": "Requires explicit review and approval before DESeq2.",
+  "design_diagnostic": {
+    "formula": "~ condition + age_years + sex + infection + sequencing_plate",
+    "n_total": 202,
+    "n_complete": 202,
+    "missing_by_variable": {
+      "condition": 0,
+      "age_years": 0,
+      "sex": 0,
+      "infection": 0,
+      "sequencing_plate": 0
+    },
+    "rank": 7,
+    "columns": 7,
+    "residual_df": 195,
+    "status": "PASS: full rank"
+  },
+  "sensitivity_designs": [
+    {
+      "name": "extraction_batch_adjusted",
+      "formula": "~ condition + age_years + sex + infection + sequencing_plate + extraction_batch",
+      "terms": [
+        "condition",
+        "age_years",
+        "sex",
+        "infection",
+        "sequencing_plate",
+        "extraction_batch"
+      ],
+      "diagnostic": {
+        "formula": "~ condition + age_years + sex + infection + sequencing_plate + extraction_batch",
+        "n_total": 202,
+        "n_complete": 202,
+        "missing_by_variable": {
+          "condition": 0,
+          "age_years": 0,
+          "sex": 0,
+          "infection": 0,
+          "sequencing_plate": 0,
+          "extraction_batch": 0
+        },
+        "rank": 29,
+        "columns": 29,
+        "residual_df": 173,
+        "status": "PASS: full rank"
+      },
+      "review_note": "Adds extraction batch to the primary candidate design. Extraction batch has multiple levels containing only one diagnosis group; inspect rank and complete-case diagnostics carefully.",
+      "approved": false
+    }
+  ],
+  "rounding_applied": true,
+  "rounding_method": "Nearest integer, half-up; floor(x + 0.5)",
+  "fractional_values_in_source": 2556459,
+  "provenance": "Salmon-derived gene-level values. Exact gene-level aggregation procedure is not documented in the paper. Nearest-integer rounding approved for a separate export.",
+  "review_notes": "Infection is a central study factor. Batch and sequencing plate are identical variables; sequencing_plate is retained and batch is not separately included. Extraction batches partially confound diagnosis and are evaluated in a separate sensitivity design. Review the biological contrast and batch structure before model approval.",
+  "created_utc": "2026-12-05T21:35:32.332015+00:00"
+}

@@ -1,0 +1,83 @@
+DESeq2 INPUT PREPARATION REPORT: GSE261817
+========================================================================
+Created UTC: 2026-12-05T21:35:24.756835+00:00
+
+Source matrix: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/AD Datasets/GSE261817/counts/GSE261817_countmatrix.txt.gz
+Source manifest: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/scripts/data_cleaning/QC/sample_metadata/manifests/GSE261817_sample_manifest.csv
+
+Analysis role: PRIMARY
+Primary samples exported: 24
+Excluded samples: 11
+Diagnosis groups: {'AD': 12, 'Control': 12}
+
+Source matrix dimensions: (60675, 36)
+Exported count dimensions: (60675, 25)
+Gene identifier column: Unnamed: 0
+Source fractional values: 0
+Rounding applied: False
+
+PRIMARY DESIGN DIAGNOSTIC
+------------------------------------------------------------------------
+Formula: ~ condition + sex
+Complete cases: 24/24
+Missing by variable: {'condition': 0, 'sex': 0}
+Rank: 3
+Columns: 3
+Residual df: 21
+Status: PASS: full rank
+Approved: False
+
+SENSITIVITY DESIGN DIAGNOSTICS
+------------------------------------------------------------------------
+
+Name: batch_adjusted
+Formula: ~ condition + sex + batch
+Complete cases: 24/24
+Missing by variable: {'condition': 0, 'sex': 0, 'batch': 0}
+Rank: 4
+Columns: 4
+Residual df: 20
+Status: PASS: full rank
+Approved: False
+Review note: Batch-adjusted sensitivity analysis. Batch is imbalanced between diagnosis groups, with only one control in Batch B. Interpret cautiously.
+
+TECHNICAL VALIDATION
+------------------------------------------------------------------------
+PASS: count_file_exists
+PASS: metadata_file_exists
+PASS: design_config_exists
+PASS: gene_annotations_file_exists
+PASS: count_metadata_sample_order_match
+PASS: sample_ids_unique
+PASS: gene_ids_unique
+PASS: counts_numeric
+PASS: counts_nonnegative
+PASS: counts_integer
+PASS: both_conditions_present
+PASS: metadata_sample_count_matches
+PASS: primary_donor_ids_complete
+PASS: primary_donor_ids_unique
+
+Technical status: PASS
+Overall status: REVIEW_REQUIRED
+
+REVIEW ITEMS
+------------------------------------------------------------------------
+- Primary design not explicitly approved
+- Sex is balanced across diagnosis groups. Batch A contains 6 AD and 11 controls; Batch B contains 6 AD and 1 control. The single Batch B control is retained. Batch adjustment is reserved for sensitivity analysis.
+
+PROVENANCE
+------------------------------------------------------------------------
+Submitter-provided count matrix. Resilient samples are excluded from the primary comparison.
+
+STUDY NOTES
+------------------------------------------------------------------------
+Sex is balanced across diagnosis groups. Batch A contains 6 AD and 11 controls; Batch B contains 6 AD and 1 control. The single Batch B control is retained. Batch adjustment is reserved for sensitivity analysis.
+
+OUTPUT FILES
+------------------------------------------------------------------------
+counts.tsv.gz
+metadata.tsv
+design_config.json
+excluded_samples.tsv
+preparation_report.txt

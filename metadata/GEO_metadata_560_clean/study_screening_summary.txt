@@ -1,0 +1,15 @@
+GEO STUDY-LEVEL SCREENING EXTRACTION
+
+Input file: metadata/gds_result.txt
+Output file: metadata/GEO_metadata_559_clean/study_screening.tsv
+
+Records extracted: 560
+Unique accessions: 560
+Missing accessions: 0
+Missing titles: 0
+Missing organisms: 0
+Missing experiment types: 0
+Missing FTP directories: 0
+Descriptions marked truncated: 404
+
+Extraction date: 2026-12-01

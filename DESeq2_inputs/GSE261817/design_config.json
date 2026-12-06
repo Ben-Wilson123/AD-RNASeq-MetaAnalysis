@@ -1,0 +1,69 @@
+{
+  "study_accession": "GSE261817",
+  "analysis_role": "PRIMARY",
+  "count_file": "counts.tsv.gz",
+  "metadata_file": "metadata.tsv",
+  "gene_id_column": "gene_id",
+  "sample_id_column": "sample_id",
+  "condition_column": "condition",
+  "reference_condition": "Control",
+  "comparison_condition": "AD",
+  "contrast": [
+    "condition",
+    "AD",
+    "Control"
+  ],
+  "design_formula": "~ condition + sex",
+  "design_terms": [
+    "condition",
+    "sex"
+  ],
+  "design_approved": false,
+  "design_approval_note": "Requires explicit review and approval before DESeq2.",
+  "design_diagnostic": {
+    "formula": "~ condition + sex",
+    "n_total": 24,
+    "n_complete": 24,
+    "missing_by_variable": {
+      "condition": 0,
+      "sex": 0
+    },
+    "rank": 3,
+    "columns": 3,
+    "residual_df": 21,
+    "status": "PASS: full rank"
+  },
+  "sensitivity_designs": [
+    {
+      "name": "batch_adjusted",
+      "formula": "~ condition + sex + batch",
+      "terms": [
+        "condition",
+        "sex",
+        "batch"
+      ],
+      "diagnostic": {
+        "formula": "~ condition + sex + batch",
+        "n_total": 24,
+        "n_complete": 24,
+        "missing_by_variable": {
+          "condition": 0,
+          "sex": 0,
+          "batch": 0
+        },
+        "rank": 4,
+        "columns": 4,
+        "residual_df": 20,
+        "status": "PASS: full rank"
+      },
+      "review_note": "Batch-adjusted sensitivity analysis. Batch is imbalanced between diagnosis groups, with only one control in Batch B. Interpret cautiously.",
+      "approved": false
+    }
+  ],
+  "rounding_applied": false,
+  "rounding_method": "None",
+  "fractional_values_in_source": 0,
+  "provenance": "Submitter-provided count matrix. Resilient samples are excluded from the primary comparison.",
+  "review_notes": "Sex is balanced across diagnosis groups. Batch A contains 6 AD and 11 controls; Batch B contains 6 AD and 1 control. The single Batch B control is retained. Batch adjustment is reserved for sensitivity analysis.",
+  "created_utc": "2026-12-05T21:35:24.756835+00:00"
+}

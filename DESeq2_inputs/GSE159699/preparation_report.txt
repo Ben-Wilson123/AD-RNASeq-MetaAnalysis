@@ -1,0 +1,83 @@
+DESeq2 INPUT PREPARATION REPORT: GSE159699
+========================================================================
+Created UTC: 2026-12-05T21:35:23.165390+00:00
+
+Source matrix: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/AD Datasets/GSE159699/counts/GSE159699_summary_count.star.txt.gz
+Source manifest: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/scripts/data_cleaning/QC/sample_metadata/manifests/GSE159699_sample_manifest.csv
+
+Analysis role: PRIMARY
+Primary samples exported: 22
+Excluded samples: 8
+Diagnosis groups: {'AD': 12, 'Control': 10}
+
+Source matrix dimensions: (27130, 31)
+Exported count dimensions: (27130, 23)
+Gene identifier column: refGene
+Source fractional values: 0
+Rounding applied: False
+
+PRIMARY DESIGN DIAGNOSTIC
+------------------------------------------------------------------------
+Formula: ~ condition + age_years
+Complete cases: 22/22
+Missing by variable: {'condition': 0, 'age_years': 0}
+Rank: 3
+Columns: 3
+Residual df: 19
+Status: PASS: full rank
+Approved: False
+
+SENSITIVITY DESIGN DIAGNOSTICS
+------------------------------------------------------------------------
+
+Name: age_and_sex_adjusted
+Formula: ~ condition + age_years + sex
+Complete cases: 22/22
+Missing by variable: {'condition': 0, 'age_years': 0, 'sex': 0}
+Rank: 4
+Columns: 4
+Residual df: 18
+Status: PASS: full rank
+Approved: False
+Review note: Sex-adjusted sensitivity analysis. Sex is not included in the primary design because only two participants are female.
+
+TECHNICAL VALIDATION
+------------------------------------------------------------------------
+PASS: count_file_exists
+PASS: metadata_file_exists
+PASS: design_config_exists
+PASS: gene_annotations_file_exists
+PASS: count_metadata_sample_order_match
+PASS: sample_ids_unique
+PASS: gene_ids_unique
+PASS: counts_numeric
+PASS: counts_nonnegative
+PASS: counts_integer
+PASS: both_conditions_present
+PASS: metadata_sample_count_matches
+PASS: primary_donor_ids_complete
+PASS: primary_donor_ids_unique
+
+Technical status: PASS
+Overall status: REVIEW_REQUIRED
+
+REVIEW ITEMS
+------------------------------------------------------------------------
+- Primary design not explicitly approved
+- Eight young controls are excluded from the primary comparison but documented in the exclusion file. The primary design adjusts for age; sex adjustment is reserved for sensitivity analysis.
+
+PROVENANCE
+------------------------------------------------------------------------
+STAR summary count matrix; primary comparison uses 12 AD and 10 older controls.
+
+STUDY NOTES
+------------------------------------------------------------------------
+Eight young controls are excluded from the primary comparison but documented in the exclusion file. The primary design adjusts for age; sex adjustment is reserved for sensitivity analysis.
+
+OUTPUT FILES
+------------------------------------------------------------------------
+counts.tsv.gz
+metadata.tsv
+design_config.json
+excluded_samples.tsv
+preparation_report.txt

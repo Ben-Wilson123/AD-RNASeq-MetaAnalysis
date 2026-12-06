@@ -1,0 +1,83 @@
+DESeq2 INPUT PREPARATION REPORT: GSE125583
+========================================================================
+Created UTC: 2026-12-05T21:35:22.451433+00:00
+
+Source matrix: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/AD Datasets/GSE125583/counts/GSE125583_submitter_raw_counts.tsv.gz
+Source manifest: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/scripts/data_cleaning/QC/sample_metadata/manifests/GSE125583_sample_manifest.csv
+
+Analysis role: PRIMARY
+Primary samples exported: 289
+Excluded samples: 0
+Diagnosis groups: {'AD': 219, 'Control': 70}
+
+Source matrix dimensions: (30727, 290)
+Exported count dimensions: (30727, 290)
+Gene identifier column: GeneID
+Source fractional values: 0
+Rounding applied: False
+
+PRIMARY DESIGN DIAGNOSTIC
+------------------------------------------------------------------------
+Formula: ~ condition
+Complete cases: 289/289
+Missing by variable: {'condition': 0}
+Rank: 2
+Columns: 2
+Residual df: 287
+Status: PASS: full rank
+Approved: False
+
+SENSITIVITY DESIGN DIAGNOSTICS
+------------------------------------------------------------------------
+
+Name: age_and_sex_adjusted
+Formula: ~ condition + age_years + sex
+Complete cases: 288/289
+Missing by variable: {'condition': 0, 'age_years': 1, 'sex': 1}
+Rank: 4
+Columns: 4
+Residual df: 284
+Status: PASS: full rank
+Approved: False
+Review note: Adjusted sensitivity analysis. One primary sample has missing age and sex, so this design uses fewer samples than the primary design.
+
+TECHNICAL VALIDATION
+------------------------------------------------------------------------
+PASS: count_file_exists
+PASS: metadata_file_exists
+PASS: design_config_exists
+PASS: gene_annotations_file_exists
+PASS: count_metadata_sample_order_match
+PASS: sample_ids_unique
+PASS: gene_ids_unique
+PASS: counts_numeric
+PASS: counts_nonnegative
+PASS: counts_integer
+PASS: both_conditions_present
+PASS: metadata_sample_count_matches
+PASS: primary_donor_ids_complete
+PASS: primary_donor_ids_unique
+
+Technical status: PASS
+Overall status: REVIEW_REQUIRED
+
+REVIEW ITEMS
+------------------------------------------------------------------------
+- Primary design not explicitly approved
+- One primary sample has missing age and sex. All 289 primary samples are retained in the export. Five AD participants are younger than 65; they are retained.
+
+PROVENANCE
+------------------------------------------------------------------------
+Submitter-provided uniquely aligned gene read counts.
+
+STUDY NOTES
+------------------------------------------------------------------------
+One primary sample has missing age and sex. All 289 primary samples are retained in the export. Five AD participants are younger than 65; they are retained.
+
+OUTPUT FILES
+------------------------------------------------------------------------
+counts.tsv.gz
+metadata.tsv
+design_config.json
+excluded_samples.tsv
+preparation_report.txt

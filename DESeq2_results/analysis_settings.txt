@@ -1,0 +1,9 @@
+Contrast: AD vs Control
+Adjusted p-value threshold: 0.05
+
+GSE125583 : ~condition
+GSE159699 : ~condition + age_years
+GSE163877 : ~condition
+GSE261817 : ~condition + sex
+GSE313307 : ~condition + age_years + sex + infection + sequencing_plate
+GSE53697 : ~condition

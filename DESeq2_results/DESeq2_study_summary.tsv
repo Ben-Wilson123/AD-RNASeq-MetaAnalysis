@@ -1,0 +1,7 @@
+Study	Samples	Genes_tested	Significant_padj	Upregulated_in_AD	Downregulated_in_AD	Design
+GSE125583	289	29549	12781	6646	6135	~condition
+GSE159699	22	25202	1938	858	1080	~condition + age_years
+GSE163877	7	52187	22	17	5	~condition
+GSE261817	24	42507	1475	689	786	~condition + sex
+GSE313307	202	48563	9530	4874	4656	~condition + age_years + sex + infection + sequencing_plate
+GSE53697	17	18611	0	0	0	~condition

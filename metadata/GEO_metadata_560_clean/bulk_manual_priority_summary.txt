@@ -1,0 +1,33 @@
+ALZHEIMER'S GEO MANUAL BULK CANDIDATE SHORTLIST
+================================================
+
+Requested candidates: 8
+Successfully retrieved: 8
+Missing accessions: 0
+
+PRIORITIZED ACCESSIONS
+----------------------
+1. GSE159699 - An integrated multi-omics approach identifies epigenetic alterations associated with Alzheimer’s disease (RNA-seq) [RNA-seq]
+2. GSE163877 - Simultaneous sequencing of coding and non-coding RNA from patients with Alzheimer's disease
+3. GSE173955 - Integrative analysis of altered genes expressed in human Alzheimer’s disease brain (RNA-Seq)
+4. GSE184942 - Transcriptomic analysis of the hippocampus in Alzheimer’s disease
+5. GSE53697 - RNAseq in Alzheimer's Disease patients
+6. GSE110731 - Epigenetic dysregulation of enhancers in neurons is associated with Alzheimer’s disease pathology and cognitive symptoms (RNA-Seq)
+7. GSE160936 - Diverse human astrocyte and microglial transcriptional responses to Alzheimer’s pathology
+8. GSE313307 - Systemic infections alter cortical transcriptional signatures in Alzheimer′s disease
+
+MISSING ACCESSIONS
+------------------
+None
+
+OUTPUT FILES
+------------
+metadata/GEO_metadata_559_clean/bulk_manual_priority_shortlist.tsv
+metadata/GEO_metadata_559_clean/bulk_manual_priority_summary.txt
+
+IMPORTANT
+---------
+This shortlist represents manual review priorities.
+Inclusion does not establish final study eligibility.
+All candidates require detailed review of tissue provenance,
+donor-level diagnoses, sequencing modality, and raw counts.

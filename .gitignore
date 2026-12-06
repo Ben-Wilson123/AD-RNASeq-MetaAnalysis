@@ -27,3 +27,19 @@ data/processed/
 
 # RStudio
 .Rproj.user/
+# Downloaded GEO source data (retain locally; retrieve using scripts)
+/AD Datasets/
+
+# DESeq2 input count matrices (regenerable from preparation workflow)
+/DESeq2_inputs/*/counts.tsv.gz
+
+# Large DESeq2 generated expression matrices (regenerable)
+/DESeq2_results/*/normalized_counts.tsv
+/DESeq2_results/*/vst_expression.tsv
+
+# Optional locally generated diagnostic plot
+/DESeq2_dispersion_diagnostics.pdf
+
+# Local historical archives (not required for reproducibility)
+/metadata/archive/
+/scripts/metadata_analysis_in_R/archive/

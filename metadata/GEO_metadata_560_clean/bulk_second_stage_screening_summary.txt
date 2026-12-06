@@ -1,0 +1,125 @@
+ALZHEIMER'S GEO SECOND-STAGE BULK RNA-SEQ SCREENING
+====================================================
+
+Total candidates selected: 66
+Unique GSE accessions: 66
+
+REVIEW PRIORITY DISTRIBUTION
+----------------------------
+Tier 1 - Highest review priority : 5
+Tier 2 - Intermediate review priority : 39
+Tier 3 - Additional investigation : 22
+
+MODALITY DISTRIBUTION
+--------------------
+Explicit conventional bulk RNA-seq evidence : 10
+Explicit RNA-seq; bulk requires confirmation : 56
+
+BIOLOGICAL EVIDENCE COUNTS
+-------------------------
+Postmortem evidence: 7
+Human evidence: 66
+Brain evidence: 66
+AD evidence: 66
+Healthy-control evidence: 2
+Both AD and healthy-control evidence: 0
+
+RANKED REVIEW ORDER
+-------------------
+1. GSE261050 | Score: 13 | Tier 1 - Highest review priority | Transcriptome study of Alzheimer's disease on post-mortem human brain
+2. GSE160936 | Score: 11 | Tier 1 - Highest review priority | Diverse human astrocyte and microglial transcriptional responses to Alzheimer’s pathology
+3. GSE173955 | Score: 11 | Tier 1 - Highest review priority | Integrative analysis of altered genes expressed in human Alzheimer’s disease brain (RNA-Seq)
+4. GSE266459 | Score: 11 | Tier 1 - Highest review priority | Rewired m6A methylation of promoter antisense RNAs in Alzheimer’s disease regulates neuronal gene expression in the 3D nucleome
+5. GSE313307 | Score: 11 | Tier 1 - Highest review priority | Systemic infections alter cortical transcriptional signatures in Alzheimer′s disease
+6. GSE335667 | Score: 10 | Tier 2 - Intermediate review priority | Predicting relevant microglia-associated cell-cell communication pathways in Alzheimer’s disease: a role for SPP1
+7. GSE163877 | Score: 9 | Tier 2 - Intermediate review priority | Simultaneous sequencing of coding and non-coding RNA from patients with Alzheimer's disease
+8. GSE158469 | Score: 9 | Tier 2 - Intermediate review priority | Transcriptomic and functional deficits in human TREM2-/- microglia impair response to Alzheimer's pathology in vivo [bulk RNA-seq]
+9. GSE159699 | Score: 9 | Tier 2 - Intermediate review priority | An integrated multi-omics approach identifies epigenetic alterations associated with Alzheimer’s disease (RNA-seq) [RNA-seq]
+10. GSE255902 | Score: 9 | Tier 2 - Intermediate review priority | Human iPSC 4R tauopathy model uncovers modifiers of tau propagation [bulk RNA-seq]
+11. GSE296358 | Score: 8 | Tier 2 - Intermediate review priority | ApoE4 disrupts intracellular trafficking and iron homeostasis in an improved iPSC-based model of human brain endothelial cells [bulk RNA-seq]
+12. GSE296377 | Score: 8 | Tier 2 - Intermediate review priority | ApoE4 disrupts intracellular trafficking and iron homeostasis in an improved iPSC-based model of human brain endothelial cells [Bulk RNA-seq 2]
+13. GSE323384 | Score: 8 | Tier 2 - Intermediate review priority | Bulk RNAseq in control and LACTB KO iPSC-derived microglia
+14. GSE334034 | Score: 8 | Tier 2 - Intermediate review priority | Targeting mitochondrial ROS-CK2-SET-PP2A pathway with ceria nanoparticles to reverse Tau pathology in APOEε4-associated Alzheimer’s disease [RNA-seq]
+15. GSE189225 | Score: 7 | Tier 2 - Intermediate review priority | Type I Interferon Signaling Mediates Microglial Dysfunction and Senescence in Human-Mouse Chimeric Brain Models of Down Syndrome and Alzheimer’s Disease [bulk RNA-seq]
+16. GSE339404 | Score: 7 | Tier 2 - Intermediate review priority | Bulk RNA sequencing of human forebrain organoids following Aβ42 treatment
+17. GSE104704 | Score: 7 | Tier 2 - Intermediate review priority | Dysregulation of the epigenetic landscape of normal aging in Alzheimer's disease [RNA-Seq]
+18. GSE110731 | Score: 7 | Tier 2 - Intermediate review priority | Epigenetic dysregulation of enhancers in neurons is associated with Alzheimer’s disease pathology and cognitive symptoms (RNA-Seq)
+19. GSE113524 | Score: 7 | Tier 2 - Intermediate review priority | Discovery of autism/intellectual disability somatic mutations in Alzheimer's brains: mutated ADNP cytoskeletal impairments and repair as a case study
+20. GSE118158 | Score: 7 | Tier 2 - Intermediate review priority | Targeted, long-read RNA sequencing of non-coding genomic regions associated with neuropsychiatric functions.
+21. GSE140841 | Score: 7 | Tier 2 - Intermediate review priority | Subtle changes in brain expression modules in Alzheimer’s disease TREM2 carriers compared to non-carriers
+22. GSE153657 | Score: 7 | Tier 2 - Intermediate review priority | Multi-omic comparison of Alzheimer’s variants in human ESC-derived microglia reveals convergence at APOE [RNA-seq]
+23. GSE153873 | Score: 7 | Tier 2 - Intermediate review priority | An integrated multi-omics approach identifies epigenetic alterations associated with Alzheimer’s disease (RNA-seq with ERCC spike-in) [RNA-Seq]
+24. GSE157652 | Score: 7 | Tier 2 - Intermediate review priority | Transcriptomic and functional deficits in human TREM2-/- microglia impair response to Alzheimer’s pathology in vivo [RNA-seq]
+25. GSE163150 | Score: 7 | Tier 2 - Intermediate review priority | Transcriptome analyses reveal tau isoform-driven changes in transposable element and gene expression
+26. GSE202985 | Score: 7 | Tier 2 - Intermediate review priority | RNA-binding protein ELAVL4/HuD ameliorates Alzheimer's disease-related molecular changes in human iPSC-derived neurons
+27. GSE228156 | Score: 7 | Tier 2 - Intermediate review priority | Knockdown Gene Expression Profile of potential key drivers for Alzheimer’s Disease in human iPSC-derived neurons.
+28. GSE237718 | Score: 7 | Tier 2 - Intermediate review priority | APOE determines cell type-specific pathological landscape of Alzheimer's disease
+29. GSE253943 | Score: 7 | Tier 2 - Intermediate review priority | BHLHE40/41 regulate microglia and peripheral macrophage responses associated with Alzheimer’s disease and other disorders of lipid-rich tissues.
+30. GSE253992 | Score: 7 | Tier 2 - Intermediate review priority | BHLHE40/41 regulate microglia and peripheral macrophage responses associated with Alzheimer’s disease and other disorders of lipid-rich tissues [THP1_BHLHE40_41KD]
+31. GSE268599 | Score: 7 | Tier 2 - Intermediate review priority | Astrocyte transcriptomic changes along the spatiotemporal progression of Alzheimer’s disease
+32. GSE271385 | Score: 7 | Tier 2 - Intermediate review priority | The APOE isoforms differentially shape the transcriptomic and epigenomic landscapes of human microglia in a xenotransplantation model of Alzheimer’s disease [RNA-seq]
+33. GSE286874 | Score: 7 | Tier 2 - Intermediate review priority | Triglyceride metabolism controls inflammation and microglial phenotypes associated with APOE4 [RNA-seq]
+34. GSE287651 | Score: 7 | Tier 2 - Intermediate review priority | Cell-type specific profiling of human entorhinal cortex at the onset of Alzheimer’s disease neuropathology [RNA-seq]
+35. GSE288917 | Score: 7 | Tier 2 - Intermediate review priority | RNA Sequencing (RNA-Seq) analysis of sex-matched neural stem cells derived from early-onset Alzheimer’s disease (EOAD), late-onset Alzheimer’s disease (LOAD), and wild-type controls
+36. GSE298758 | Score: 7 | Tier 2 - Intermediate review priority | DCPS modulates TDP-43 mediated neurodegeneration through P-body regulation [RNA-seq]
+37. GSE310780 | Score: 7 | Tier 2 - Intermediate review priority | Amyloid-beta aggregates induce vasculopathy via ferroptosis in brain endothelial cells
+38. GSE315101 | Score: 7 | Tier 2 - Intermediate review priority | Soluble DLK1 secreted by telomere-shortening-induced senescent microglia impairs oligodendrocyte functions and alters neuronal activity [DLK1_snRNA-seq]
+39. GSE323982 | Score: 7 | Tier 2 - Intermediate review priority | MEF2C controls lysosomal and lipid clearance programs linked to Alzheimer’s disease risk in macrophagesm [scRNAseq_WTC11_iMGL_ReN]
+40. GSE323984 | Score: 7 | Tier 2 - Intermediate review priority | MEF2C controls lysosomal and lipid clearance programs linked to Alzheimer’s disease risk in macrophages [bulkRNAseq_WTC11_iMGL]
+41. GSE324430 | Score: 7 | Tier 2 - Intermediate review priority | Promoter mutagenesis and a massively parallel reporter screen of the MAPT locus identifies cis-regulatory elements and genetic variation effects [RNA-seq]
+42. GSE327711 | Score: 7 | Tier 2 - Intermediate review priority | GPR34 regulation of disease-associated microglial states in iMGL
+43. GSE53697 | Score: 7 | Tier 2 - Intermediate review priority | RNAseq in Alzheimer's Disease patients
+44. GSE85839 | Score: 7 | Tier 2 - Intermediate review priority | Efficient derivation of microglia-like cells from human pluripotent stem cells
+45. GSE128343 | Score: 6 | Tier 3 - Additional investigation | A large panel of isogenic APP and PSEN1 mutant human iPSC neurons reveals shared endosomal abnormalities mediated by APP b-CTFs, not Ab [RNA-seq]
+46. GSE182761 | Score: 6 | Tier 3 - Additional investigation | Computational Repurposing of Bumetanide for Preventing or Treating Alzheimer’s Disease [AT2123B_iPS_Bumex_RNA-seq]
+47. GSE184942 | Score: 6 | Tier 3 - Additional investigation | Transcriptomic analysis of the hippocampus in Alzheimer’s disease
+48. GSE197725 | Score: 6 | Tier 3 - Additional investigation | sAPPa, a neuroprotective protein in the brain has widespread effects on the transcriptome and proteome of human iPSC-derived glutamatergic neurons related to memory mechanisms.
+49. GSE206602 | Score: 6 | Tier 3 - Additional investigation | Transcriptomic and chromatin profiling of familial Alzheimer’s disease mutations in PSEN1, PSEN2, APP [RNA-seq]
+50. GSE222136 | Score: 6 | Tier 3 - Additional investigation | Identification of genes associated with Periodontal pathogens induced endothelial dysfunction using RNA-seq data
+51. GSE226507 | Score: 6 | Tier 3 - Additional investigation | Systematic characterization of brain cellular crosstalk reveals a novel role for SEMA6D in TREM2-associated microglial function in Alzheimer’s disease
+52. GSE227221 | Score: 6 | Tier 3 - Additional investigation | Human Microglial State Dynamics in Alzheimer's Disease Progression [RNA-seq]
+53. GSE260873 | Score: 6 | Tier 3 - Additional investigation | Excitatory Neurons Derived from Human-Induced Pluripotent Stem Cells Show Transcriptomic Differences in Alzheimer’s Patients from Controls
+54. GSE295204 | Score: 6 | Tier 3 - Additional investigation | Transcriptomic profiling of iPSC-derived microglia(iMGL) reveals FGL2-mediated Aβ uptake impairment and argatroban rescue associated with rs73375428 genotype.
+55. GSE296769 | Score: 6 | Tier 3 - Additional investigation | Plaque-induced transcriptional reprogramming of microglia towards lymphoid receptor expression protects against Alzheimer’s disease. [RNA-seq]
+56. GSE305454 | Score: 6 | Tier 3 - Additional investigation | Transcriptional stalling by p16INK4a impairs mitochondrial bioenergetics and cognitive function in Alzheimer’s disease [RNA-seq]
+57. GSE351598 | Score: 6 | Tier 3 - Additional investigation | High-throughput screening of patient iPSC-derived neurons identifies the gut microbial metabolites that attenuate Alzheimer's disease pathology (RNA-Seq HMC3-LPS-Agmatine)
+58. GSE101564 | Score: 5 | Tier 3 - Additional investigation | Transcriptome of U251 cells knocking down RPL13
+59. GSE117588 | Score: 5 | Tier 3 - Additional investigation | REST and Neural Gene Network Dysregulation in iPS Cell Models of Alzheimer’s Disease (RNA-seq data set)
+60. GSE154578 | Score: 5 | Tier 3 - Additional investigation | AD-linked TREM2 mutation induces disease-enhancing proinflammatory microglial states in mice and humans [Now it is part of GSE183068]
+61. GSE164313 | Score: 5 | Tier 3 - Additional investigation | Integration of Alzheimer's disease genetics and myeloid genomics identifies disease risk regulatory elements and genes [RNA-seq]
+62. GSE195638 | Score: 5 | Tier 3 - Additional investigation | Microglial APOE3 Christchurch protects neurons from Tau pathology in a human iPSC-based model of Alzheimer's disease
+63. GSE216918 | Score: 5 | Tier 3 - Additional investigation | Tracking the progression of Alzheimer’s disease with peripheral blood-based biomarkers
+64. GSE239956 | Score: 5 | Tier 3 - Additional investigation | RNA sequencing of Tau overexpressing human SH-SY5Y cell line revels that Tau protein is able to alter global gene expression and chromatin structure
+65. GSE246052 | Score: 5 | Tier 3 - Additional investigation | CRISPRi-targeted raw RNA-seq data in iPSC-derived neurons. In this study, we performed RNA-sequencing to test transcriptomic changes of CRISPRi-targetd MIR family TE (chr11: 47608036-47608220) in iPSC-derived neurons.
+66. GSE351597 | Score: 5 | Tier 3 - Additional investigation | High-throughput screening of patient iPSC-derived neurons identifies the gut microbial metabolites that attenuate Alzheimer's disease pathology [RNA-Seq]
+
+SCORING INTERPRETATION
+----------------------
+Explicit conventional bulk RNA-seq: 4 points
+RNA-seq; bulk unconfirmed: 2 points
+Postmortem evidence: 4 points
+Human evidence: 1 point
+Brain evidence: 1 point
+AD evidence: 1 point
+AD and healthy-control evidence: 3 points
+Sample count >= 8: 1 point
+Sample count >= 15: 2 points
+
+Tier 1: Score >= 11
+Tier 2: Score 7-10
+Tier 3: Score < 7
+
+IMPORTANT LIMITATIONS
+---------------------
+Scores prioritize manual review; they do not establish eligibility.
+Missing evidence does not automatically exclude a study.
+GEO sample counts are not confirmed independent donor counts.
+Bulk modality must be verified using study-level documentation.
+AD and control groups must be verified using sample-level metadata.
+Raw integer count availability must be checked separately.
+Studies with overlapping cohorts must not be counted independently.
+
+OUTPUT FILES
+------------
+metadata/GEO_metadata_559_clean/bulk_second_stage_screening.tsv
+metadata/GEO_metadata_559_clean/bulk_second_stage_screening_summary.txt

@@ -1,0 +1,85 @@
+DESeq2 INPUT PREPARATION REPORT: GSE313307
+========================================================================
+Created UTC: 2026-12-05T21:35:32.332015+00:00
+
+Source matrix: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/AD Datasets/GSE313307/counts/GSE313307_raw_count.csv.gz
+Source manifest: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/scripts/data_cleaning/QC/sample_metadata/manifests/GSE313307_sample_manifest.csv
+
+Analysis role: PROVISIONAL_PRIMARY
+Primary samples exported: 202
+Excluded samples: 0
+Diagnosis groups: {'AD': 113, 'Control': 89}
+
+Source matrix dimensions: (60230, 203)
+Exported count dimensions: (60230, 203)
+Gene identifier column: Unnamed: 0
+Source fractional values: 2556459
+Rounding applied: True
+
+PRIMARY DESIGN DIAGNOSTIC
+------------------------------------------------------------------------
+Formula: ~ condition + age_years + sex + infection + sequencing_plate
+Complete cases: 202/202
+Missing by variable: {'condition': 0, 'age_years': 0, 'sex': 0, 'infection': 0, 'sequencing_plate': 0}
+Rank: 7
+Columns: 7
+Residual df: 195
+Status: PASS: full rank
+Approved: False
+
+SENSITIVITY DESIGN DIAGNOSTICS
+------------------------------------------------------------------------
+
+Name: extraction_batch_adjusted
+Formula: ~ condition + age_years + sex + infection + sequencing_plate + extraction_batch
+Complete cases: 202/202
+Missing by variable: {'condition': 0, 'age_years': 0, 'sex': 0, 'infection': 0, 'sequencing_plate': 0, 'extraction_batch': 0}
+Rank: 29
+Columns: 29
+Residual df: 173
+Status: PASS: full rank
+Approved: False
+Review note: Adds extraction batch to the primary candidate design. Extraction batch has multiple levels containing only one diagnosis group; inspect rank and complete-case diagnostics carefully.
+
+TECHNICAL VALIDATION
+------------------------------------------------------------------------
+PASS: count_file_exists
+PASS: metadata_file_exists
+PASS: design_config_exists
+PASS: gene_annotations_file_exists
+PASS: count_metadata_sample_order_match
+PASS: sample_ids_unique
+PASS: gene_ids_unique
+PASS: counts_numeric
+PASS: counts_nonnegative
+PASS: counts_integer
+PASS: both_conditions_present
+PASS: metadata_sample_count_matches
+PASS: primary_donor_ids_complete
+PASS: primary_donor_ids_unique
+
+Technical status: PASS
+Overall status: REVIEW_REQUIRED
+
+REVIEW ITEMS
+------------------------------------------------------------------------
+- Primary design not explicitly approved
+- Study has provisional, sensitivity, or exploratory designation
+- 2556459 source fractional values were rounded
+- Infection is a central study factor. Batch and sequencing plate are identical variables; sequencing_plate is retained and batch is not separately included. Extraction batches partially confound diagnosis and are evaluated in a separate sensitivity design. Review the biological contrast and batch structure before model approval.
+
+PROVENANCE
+------------------------------------------------------------------------
+Salmon-derived gene-level values. Exact gene-level aggregation procedure is not documented in the paper. Nearest-integer rounding approved for a separate export.
+
+STUDY NOTES
+------------------------------------------------------------------------
+Infection is a central study factor. Batch and sequencing plate are identical variables; sequencing_plate is retained and batch is not separately included. Extraction batches partially confound diagnosis and are evaluated in a separate sensitivity design. Review the biological contrast and batch structure before model approval.
+
+OUTPUT FILES
+------------------------------------------------------------------------
+counts.tsv.gz
+metadata.tsv
+design_config.json
+excluded_samples.tsv
+preparation_report.txt

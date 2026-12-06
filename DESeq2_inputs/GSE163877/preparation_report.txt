@@ -1,0 +1,74 @@
+DESeq2 INPUT PREPARATION REPORT: GSE163877
+========================================================================
+Created UTC: 2026-12-05T21:35:23.616617+00:00
+
+Source matrix: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/AD Datasets/GSE163877/counts/GSE163877_VBB_Counts.txt.gz
+Source manifest: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/scripts/data_cleaning/QC/sample_metadata/manifests/GSE163877_sample_manifest.csv
+
+Analysis role: EXPLORATORY
+Primary samples exported: 7
+Excluded samples: 0
+Diagnosis groups: {'Control': 4, 'AD': 3}
+
+Source matrix dimensions: (58825, 8)
+Exported count dimensions: (58825, 8)
+Gene identifier column: Unnamed: 0
+Source fractional values: 0
+Rounding applied: False
+
+PRIMARY DESIGN DIAGNOSTIC
+------------------------------------------------------------------------
+Formula: ~ condition
+Complete cases: 7/7
+Missing by variable: {'condition': 0}
+Rank: 2
+Columns: 2
+Residual df: 5
+Status: PASS: full rank
+Approved: False
+
+SENSITIVITY DESIGN DIAGNOSTICS
+------------------------------------------------------------------------
+No sensitivity designs configured.
+
+TECHNICAL VALIDATION
+------------------------------------------------------------------------
+PASS: count_file_exists
+PASS: metadata_file_exists
+PASS: design_config_exists
+PASS: gene_annotations_file_exists
+PASS: count_metadata_sample_order_match
+PASS: sample_ids_unique
+PASS: gene_ids_unique
+PASS: counts_numeric
+PASS: counts_nonnegative
+PASS: counts_integer
+PASS: both_conditions_present
+PASS: metadata_sample_count_matches
+PASS: primary_donor_ids_complete
+PASS: primary_donor_ids_unique
+
+Technical status: PASS
+Overall status: REVIEW_REQUIRED
+
+REVIEW ITEMS
+------------------------------------------------------------------------
+- Primary design not explicitly approved
+- Study has provisional, sensitivity, or exploratory designation
+- Only seven donors. Very low reported RIN and partial diagnosis/sex confounding. Exploratory interpretation. Do not treat an adjusted model as a reliable sensitivity analysis for this dataset.
+
+PROVENANCE
+------------------------------------------------------------------------
+Study-provided gene count matrix; explicit GSM-to-Patient crosswalk.
+
+STUDY NOTES
+------------------------------------------------------------------------
+Only seven donors. Very low reported RIN and partial diagnosis/sex confounding. Exploratory interpretation. Do not treat an adjusted model as a reliable sensitivity analysis for this dataset.
+
+OUTPUT FILES
+------------------------------------------------------------------------
+counts.tsv.gz
+metadata.tsv
+design_config.json
+excluded_samples.tsv
+preparation_report.txt

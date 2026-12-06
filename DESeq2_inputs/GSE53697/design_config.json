@@ -1,0 +1,41 @@
+{
+  "study_accession": "GSE53697",
+  "analysis_role": "SENSITIVITY",
+  "count_file": "counts.tsv.gz",
+  "metadata_file": "metadata.tsv",
+  "gene_id_column": "gene_id",
+  "sample_id_column": "sample_id",
+  "condition_column": "condition",
+  "reference_condition": "Control",
+  "comparison_condition": "AD",
+  "contrast": [
+    "condition",
+    "AD",
+    "Control"
+  ],
+  "design_formula": "~ condition",
+  "design_terms": [
+    "condition"
+  ],
+  "design_approved": false,
+  "design_approval_note": "Requires explicit review and approval before DESeq2.",
+  "design_diagnostic": {
+    "formula": "~ condition",
+    "n_total": 17,
+    "n_complete": 17,
+    "missing_by_variable": {
+      "condition": 0
+    },
+    "rank": 2,
+    "columns": 2,
+    "residual_df": 15,
+    "status": "PASS: full rank"
+  },
+  "sensitivity_designs": [],
+  "rounding_applied": true,
+  "rounding_method": "Nearest integer, half-up; floor(x + 0.5)",
+  "fractional_values_in_source": 46308,
+  "provenance": "Fractional values approved for separate nearest-integer rounding. Cited paper reports GSE53699, while the matrix under review is GSE53697.",
+  "review_notes": "Accession/provenance discrepancy remains unresolved. Use as a sensitivity dataset, not unquestioned primary evidence.",
+  "created_utc": "2026-12-05T21:35:32.950550+00:00"
+}

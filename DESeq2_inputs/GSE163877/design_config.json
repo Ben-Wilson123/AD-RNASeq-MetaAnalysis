@@ -1,0 +1,41 @@
+{
+  "study_accession": "GSE163877",
+  "analysis_role": "EXPLORATORY",
+  "count_file": "counts.tsv.gz",
+  "metadata_file": "metadata.tsv",
+  "gene_id_column": "gene_id",
+  "sample_id_column": "sample_id",
+  "condition_column": "condition",
+  "reference_condition": "Control",
+  "comparison_condition": "AD",
+  "contrast": [
+    "condition",
+    "AD",
+    "Control"
+  ],
+  "design_formula": "~ condition",
+  "design_terms": [
+    "condition"
+  ],
+  "design_approved": false,
+  "design_approval_note": "Requires explicit review and approval before DESeq2.",
+  "design_diagnostic": {
+    "formula": "~ condition",
+    "n_total": 7,
+    "n_complete": 7,
+    "missing_by_variable": {
+      "condition": 0
+    },
+    "rank": 2,
+    "columns": 2,
+    "residual_df": 5,
+    "status": "PASS: full rank"
+  },
+  "sensitivity_designs": [],
+  "rounding_applied": false,
+  "rounding_method": "None",
+  "fractional_values_in_source": 0,
+  "provenance": "Study-provided gene count matrix; explicit GSM-to-Patient crosswalk.",
+  "review_notes": "Only seven donors. Very low reported RIN and partial diagnosis/sex confounding. Exploratory interpretation. Do not treat an adjusted model as a reliable sensitivity analysis for this dataset.",
+  "created_utc": "2026-12-05T21:35:23.616617+00:00"
+}
