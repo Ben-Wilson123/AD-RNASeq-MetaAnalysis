@@ -77,5 +77,5 @@
   "fractional_values_in_source": 2556459,
   "provenance": "Salmon-derived gene-level values. Exact gene-level aggregation procedure is not documented in the paper. Nearest-integer rounding approved for a separate export.",
   "review_notes": "Infection is a central study factor. Batch and sequencing plate are identical variables; sequencing_plate is retained and batch is not separately included. Extraction batches partially confound diagnosis and are evaluated in a separate sensitivity design. Review the biological contrast and batch structure before model approval.",
-  "created_utc": "2026-12-05T21:35:32.332015+00:00"
+  "created_utc": "2026-12-14T18:22:29.263084+00:00"
 }

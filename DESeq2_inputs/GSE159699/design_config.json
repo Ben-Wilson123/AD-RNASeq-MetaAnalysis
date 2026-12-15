@@ -45,16 +45,16 @@
       "diagnostic": {
         "formula": "~ condition + age_years + sex",
         "n_total": 22,
-        "n_complete": 22,
+        "n_complete": 0,
         "missing_by_variable": {
           "condition": 0,
           "age_years": 0,
-          "sex": 0
+          "sex": 22
         },
-        "rank": 4,
-        "columns": 4,
-        "residual_df": 18,
-        "status": "PASS: full rank"
+        "rank": null,
+        "columns": null,
+        "residual_df": null,
+        "status": "REVIEW_REQUIRED: no complete cases"
       },
       "review_note": "Sex-adjusted sensitivity analysis. Sex is not included in the primary design because only two participants are female.",
       "approved": false
@@ -65,5 +65,5 @@
   "fractional_values_in_source": 0,
   "provenance": "STAR summary count matrix; primary comparison uses 12 AD and 10 older controls.",
   "review_notes": "Eight young controls are excluded from the primary comparison but documented in the exclusion file. The primary design adjusts for age; sex adjustment is reserved for sensitivity analysis.",
-  "created_utc": "2026-12-05T21:35:23.165390+00:00"
+  "created_utc": "2026-12-14T18:22:20.043476+00:00"
 }

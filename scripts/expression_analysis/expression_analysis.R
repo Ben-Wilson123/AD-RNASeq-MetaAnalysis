@@ -2,14 +2,8 @@ library(DESeq2)
 
 # Load in accessions
 
-studies <- c(
-  "GSE125583",
-  "GSE159699",
-  "GSE163877",
-  "GSE261817",
-  "GSE313307",
-  "GSE53697"
-)
+studies <- c("GSE125583", "GSE159699", "GSE163877", "GSE261817", "GSE313307",
+  "GSE53697")
 
 designs <- list(
   GSE125583 = ~ condition,
@@ -22,7 +16,6 @@ designs <- list(
 )
 
 alpha <- 0.05
-
 output_dir <- "DESeq2_results"
 dir.create(output_dir, showWarnings = FALSE)
 
@@ -31,18 +24,11 @@ dir.create(output_dir, showWarnings = FALSE)
 # ------------------------------------------------------------
 
 data <- setNames(lapply(studies, function(study) {
-  
   folder <- file.path("DESeq2_inputs", study)
   
-  counts_df <- read.delim(
-    gzfile(file.path(folder, "counts.tsv.gz")),
-    check.names = FALSE
-  )
+  counts_df <- read.delim(gzfile(file.path(folder, "counts.tsv.gz")), check.names = FALSE)
   
-  metadata <- read.delim(
-    file.path(folder, "metadata.tsv"),
-    check.names = FALSE
-  )
+  metadata <- read.delim(file.path(folder, "metadata.tsv"), check.names = FALSE)
   
   counts <- as.matrix(counts_df[, -1])
   rownames(counts) <- counts_df$gene_id
@@ -58,10 +44,7 @@ data <- setNames(lapply(studies, function(study) {
     all(counts >= 0)
   )
   
-  list(
-    counts = counts,
-    metadata = metadata
-  )
+  list(counts = counts, metadata = metadata)
   
 }), studies)
 
@@ -74,14 +57,9 @@ dds <- setNames(lapply(studies, function(study) {
   counts <- data[[study]]$counts
   md <- data[[study]]$metadata
   
-  md$condition <- factor(
-    trimws(as.character(md$condition)),
-    levels = c("Control", "AD")
-  )
+  md$condition <- factor(trimws(as.character(md$condition)), levels = c("Control", "AD"))
   
-  if (anyNA(md$condition)) {
-    stop(study, ": missing or unrecognized diagnosis.")
-  }
+  if (anyNA(md$condition)) {stop(study, ": missing or unrecognized diagnosis.")}
   
   if ("sex" %in% names(md)) {
     md$sex <- trimws(as.character(md$sex))
@@ -114,13 +92,10 @@ dds <- setNames(lapply(studies, function(study) {
     designs[[study]],
     data = as.data.frame(colData(dds_obj))
   )
-  
   if (qr(model)$rank != ncol(model)) {
     stop(study, ": design matrix is not full rank.")
   }
-  
   dds_obj
-  
 }), studies)
 
 # ------------------------------------------------------------
@@ -128,11 +103,8 @@ dds <- setNames(lapply(studies, function(study) {
 # ------------------------------------------------------------
 
 dds_fitted <- setNames(lapply(studies, function(study) {
-  
   cat("\nFitting:", study, "\n")
-  
   DESeq(dds[[study]])
-  
 }), studies)
 
 # ------------------------------------------------------------
@@ -140,13 +112,11 @@ dds_fitted <- setNames(lapply(studies, function(study) {
 # ------------------------------------------------------------
 
 results_list <- setNames(lapply(studies, function(study) {
-  
   results(
     dds_fitted[[study]],
     contrast = c("condition", "AD", "Control"),
     alpha = alpha
   )
-  
 }), studies)
 
 # ------------------------------------------------------------
@@ -323,15 +293,5 @@ writeLines(
   file.path(output_dir, "analysis_settings.txt")
 )
 
-# ------------------------------------------------------------
-# 9. Final summary
-# ------------------------------------------------------------
-
 print(de_summary)
-
-cat("\n====================================\n")
-cat("DESeq2 ANALYSIS COMPLETE\n")
-cat("Output directory:", output_dir, "\n")
-cat("Studies processed:", length(studies), "\n")
-cat("====================================\n")
 

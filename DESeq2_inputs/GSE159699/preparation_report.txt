@@ -1,6 +1,6 @@
 DESeq2 INPUT PREPARATION REPORT: GSE159699
 ========================================================================
-Created UTC: 2026-12-05T21:35:23.165390+00:00
+Created UTC: 2026-12-14T18:22:20.043476+00:00
 
 Source matrix: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/AD Datasets/GSE159699/counts/GSE159699_summary_count.star.txt.gz
 Source manifest: /Users/illusorymist/Desktop/School Work/Semester 7/HDS Computing/HDS_Computing_Final/scripts/data_cleaning/QC/sample_metadata/manifests/GSE159699_sample_manifest.csv
@@ -32,12 +32,12 @@ SENSITIVITY DESIGN DIAGNOSTICS
 
 Name: age_and_sex_adjusted
 Formula: ~ condition + age_years + sex
-Complete cases: 22/22
-Missing by variable: {'condition': 0, 'age_years': 0, 'sex': 0}
-Rank: 4
-Columns: 4
-Residual df: 18
-Status: PASS: full rank
+Complete cases: 0/22
+Missing by variable: {'condition': 0, 'age_years': 0, 'sex': 22}
+Rank: None
+Columns: None
+Residual df: None
+Status: REVIEW_REQUIRED: no complete cases
 Approved: False
 Review note: Sex-adjusted sensitivity analysis. Sex is not included in the primary design because only two participants are female.
 
@@ -65,6 +65,7 @@ REVIEW ITEMS
 ------------------------------------------------------------------------
 - Primary design not explicitly approved
 - Eight young controls are excluded from the primary comparison but documented in the exclusion file. The primary design adjusts for age; sex adjustment is reserved for sensitivity analysis.
+- Sensitivity design 'age_and_sex_adjusted': REVIEW_REQUIRED: no complete cases
 
 PROVENANCE
 ------------------------------------------------------------------------

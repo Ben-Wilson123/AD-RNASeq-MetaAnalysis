@@ -1,0 +1,135 @@
+Retrieving GSE159699
+Found 1 file(s)
+GSE159699_series_matrix.txt.gz
+
+ GSE159699 
+                 title geo_accession        source_name_ch1
+   10-8A-Old [RNA-seq]    GSM4837814 CNDR brain bank (Penn)
+  11-10T-Old [RNA-seq]    GSM4837815 CNDR brain bank (Penn)
+   12-6A-Old [RNA-seq]    GSM4837816 CNDR brain bank (Penn)
+  13-11T-Old [RNA-seq]    GSM4837817 CNDR brain bank (Penn)
+   14-7A-Old [RNA-seq]    GSM4837818 CNDR brain bank (Penn)
+  15-13T-Old [RNA-seq]    GSM4837819 CNDR brain bank (Penn)
+  16-14T-Old [RNA-seq]    GSM4837820 CNDR brain bank (Penn)
+   17-9A-Old [RNA-seq]    GSM4837821 CNDR brain bank (Penn)
+  18-10A-Old [RNA-seq]    GSM4837822 CNDR brain bank (Penn)
+  19-11A-Old [RNA-seq]    GSM4837823 CNDR brain bank (Penn)
+    20-1T-AD [RNA-seq]    GSM4837824 CNDR brain bank (Penn)
+    21-1A-AD [RNA-seq]    GSM4837825 CNDR brain bank (Penn)
+ 2-12A-Young [RNA-seq]    GSM4837826 CNDR brain bank (Penn)
+    22-2T-AD [RNA-seq]    GSM4837827 CNDR brain bank (Penn)
+    23-2A-AD [RNA-seq]    GSM4837828 CNDR brain bank (Penn)
+    24-3T-AD [RNA-seq]    GSM4837829 CNDR brain bank (Penn)
+    25-5T-AD [RNA-seq]    GSM4837830 CNDR brain bank (Penn)
+    26-3A-AD [RNA-seq]    GSM4837831 CNDR brain bank (Penn)
+    27-5A-AD [RNA-seq]    GSM4837832 CNDR brain bank (Penn)
+    28-8T-AD [RNA-seq]    GSM4837833 CNDR brain bank (Penn)
+    29-6T-AD [RNA-seq]    GSM4837834 CNDR brain bank (Penn)
+    30-9T-AD [RNA-seq]    GSM4837835 CNDR brain bank (Penn)
+    31-7T-AD [RNA-seq]    GSM4837836 CNDR brain bank (Penn)
+ 3-17T-Young [RNA-seq]    GSM4837837 CNDR brain bank (Penn)
+ 4-13A-Young [RNA-seq]    GSM4837838 CNDR brain bank (Penn)
+ 5-18T-Young [RNA-seq]    GSM4837839 CNDR brain bank (Penn)
+ 6-14A-Young [RNA-seq]    GSM4837840 CNDR brain bank (Penn)
+ 7-19T-Young [RNA-seq]    GSM4837841 CNDR brain bank (Penn)
+ 8-15A-Young [RNA-seq]    GSM4837842 CNDR brain bank (Penn)
+ 9-16A-Young [RNA-seq]    GSM4837843 CNDR brain bank (Penn)
+                                               characteristics_ch1
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ tissue: Lateral temporal lobe from Frozen postmortem brain tissue
+ characteristics_ch1.1            description
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+              age: old summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+            age: young summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+                       summary_count.star.txt
+            age: young summary_count.star.txt
+            age: young summary_count.star.txt
+            age: young summary_count.star.txt
+            age: young summary_count.star.txt
+            age: young summary_count.star.txt
+            age: young summary_count.star.txt
+            age: young summary_count.star.txt
+Retrieving GSE163877
+Found 1 file(s)
+GSE163877_series_matrix.txt.gz
+
+ GSE163877 
+ title geo_accession       source_name_ch1 characteristics_ch1
+  AD_1    GSM4989044 Middle temporal gyrus       tissue: brain
+  CT_1    GSM4989045 Middle temporal gyrus       tissue: brain
+  CT_2    GSM4989046 Middle temporal gyrus       tissue: brain
+  CT_3    GSM4989047 Middle temporal gyrus       tissue: brain
+  AD_2    GSM4989048 Middle temporal gyrus       tissue: brain
+  CT_4    GSM4989049 Middle temporal gyrus       tissue: brain
+  AD_3    GSM4989050 Middle temporal gyrus       tissue: brain
+          characteristics_ch1.1
+ diagnosis: Alzheimer's disease
+                diagnosis: None
+                diagnosis: None
+                diagnosis: None
+ diagnosis: Alzheimer's disease
+                diagnosis: None
+ diagnosis: Alzheimer's disease
+Retrieving GSE184942
+Found 1 file(s)
+GSE184942_series_matrix.txt.gz
+
+ GSE184942 
+    title geo_accession source_name_ch1 characteristics_ch1
+ X159-CA1    GSM5600937     hippocampus      tissue: Health
+ X164-CA1    GSM5600938     hippocampus      tissue: Health
+ X166-CA1    GSM5600939     hippocampus      tissue: Health
+ X157-CA1    GSM5600940     hippocampus      tissue: Health
+ X158-CA1    GSM5600941     hippocampus      tissue: Health
+ X119-CA1    GSM5600942     hippocampus          tissue: AD
+ X142-CA1    GSM5600943     hippocampus          tissue: AD
+ X150-CA1    GSM5600944     hippocampus          tissue: AD
+ X161-CA1    GSM5600945     hippocampus          tissue: AD
+ X167-CA1    GSM5600946     hippocampus          tissue: AD

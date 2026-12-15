@@ -1,6 +1,6 @@
 MASTER DESEQ2 INPUT PREPARATION REPORT
 ============================================================================
-Created UTC: 2026-12-05T21:35:32.966612+00:00
+Created UTC: 2026-12-14T18:22:30.280847+00:00
 
 Datasets assembled: 6
 Datasets failed: 0
@@ -12,8 +12,8 @@ GSE125583: REVIEW_REQUIRED | 289 primary samples | ~ condition
   Sensitivity: age_and_sex_adjusted=PASS: full rank (n=288)
   Review: Primary design not explicitly approved; One primary sample has missing age and sex. All 289 primary samples are retained in the export. Five AD participants are younger than 65; they are retained.
 GSE159699: REVIEW_REQUIRED | 22 primary samples | ~ condition + age_years
-  Sensitivity: age_and_sex_adjusted=PASS: full rank (n=22)
-  Review: Primary design not explicitly approved; Eight young controls are excluded from the primary comparison but documented in the exclusion file. The primary design adjusts for age; sex adjustment is reserved for sensitivity analysis.
+  Sensitivity: age_and_sex_adjusted=REVIEW_REQUIRED: no complete cases (n=0)
+  Review: Primary design not explicitly approved; Eight young controls are excluded from the primary comparison but documented in the exclusion file. The primary design adjusts for age; sex adjustment is reserved for sensitivity analysis.; Sensitivity design 'age_and_sex_adjusted': REVIEW_REQUIRED: no complete cases
 GSE163877: REVIEW_REQUIRED | 7 primary samples | ~ condition
   Review: Primary design not explicitly approved; Study has provisional, sensitivity, or exploratory designation; Only seven donors. Very low reported RIN and partial diagnosis/sex confounding. Exploratory interpretation. Do not treat an adjusted model as a reliable sensitivity analysis for this dataset.
 GSE261817: REVIEW_REQUIRED | 24 primary samples | ~ condition + sex

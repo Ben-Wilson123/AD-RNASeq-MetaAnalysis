@@ -20,7 +20,7 @@
 #   - Does NOT establish final study eligibility.
 #
 # Input:
-#   metadata/GEO_metadata_559_clean/study_screening.tsv
+#   metadata/GEO_metadata_560_clean/study_screening.tsv
 #
 # Outputs:
 #   bulk_candidate_screening.tsv
@@ -35,13 +35,13 @@
 
 input_file <- file.path(
   "metadata",
-  "GEO_metadata_559_clean",
+  "GEO_metadata_560_clean",
   "study_screening.tsv"
 )
 
 output_dir <- file.path(
   "metadata",
-  "GEO_metadata_559_clean"
+  "GEO_metadata_560_clean"
 )
 
 if (!file.exists(input_file)) {

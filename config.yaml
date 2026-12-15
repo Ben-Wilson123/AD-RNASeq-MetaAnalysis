@@ -1,0 +1,41 @@
+
+project_root: "."
+
+metadata:
+  input: "metadata/gds_result.txt"
+  directory: "metadata/GEO_metadata_560_clean"
+  expected_studies: 560
+
+geo_retrieval:
+  directory: "scripts/data_cleaning/QC/sample_metadata/geo_parse_brief"
+  accessions:
+    - GSE125583
+    - GSE159699
+    - GSE163877
+    - GSE184942
+    - GSE261817
+    - GSE53697
+    - GSE313307
+
+data:
+  directory: "AD Datasets"
+  manifests: "scripts/data_cleaning/QC/sample_metadata/manifests"
+  readiness: "scripts/data_cleaning/QC/readiness_audit"
+  inputs: "DESeq2_inputs"
+  results: "DESeq2_results"
+
+studies:
+  - GSE125583
+  - GSE159699
+  - GSE163877
+  - GSE261817
+  - GSE313307
+  - GSE53697
+
+analysis:
+  notebook: "ad_metaanalysis.ipynb"
+  visualization_directory: "visualizations"
+  executed_notebook: "ad_final_report.ipynb"
+  
+approval:
+  deseq2_marker: "config/DESEQ2_APPROVED.txt"

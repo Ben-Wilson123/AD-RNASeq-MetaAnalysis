@@ -6,7 +6,7 @@
 #   metadata/gds_results.txt
 #
 # Output:
-#   metadata/GEO_metadata_559_clean/
+#   metadata/GEO_metadata_560_clean/
 #
 #   accession_list.tsv
 #   study_metadata.tsv
@@ -65,10 +65,10 @@ input_file <- file.path(
 
 output_dir <- file.path(
   "metadata",
-  "GEO_metadata_559_clean"
+  "GEO_metadata_560_clean"
 )
 
-EXPECTED_N <- 559
+EXPECTED_N <- 560
 
 # Initial test mode.
 # Change to FALSE after verifying test outputs.

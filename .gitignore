@@ -25,6 +25,9 @@ data/processed/
 # Logs and temporary files
 *.log
 
+# Local VS Code workspace settings
+.vscode/
+
 # RStudio
 .Rproj.user/
 # Downloaded GEO source data (retain locally; retrieve using scripts)
@@ -43,3 +46,6 @@ data/processed/
 # Local historical archives (not required for reproducibility)
 /metadata/archive/
 /scripts/metadata_analysis_in_R/archive/
+
+# Snakemake working files
+.snakemake/

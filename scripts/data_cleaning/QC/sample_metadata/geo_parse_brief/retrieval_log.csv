@@ -1,0 +1,8 @@
+accession,status,samples,columns,output_file,error
+GSE125583,success,289,35,scripts/data_cleaning/QC/sample_metadata/geo_parse_brief/GSE125583_sample_metadata.csv,
+GSE159699,success,30,33,scripts/data_cleaning/QC/sample_metadata/geo_parse_brief/GSE159699_sample_metadata.csv,
+GSE163877,success,7,32,scripts/data_cleaning/QC/sample_metadata/geo_parse_brief/GSE163877_sample_metadata.csv,
+GSE184942,success,10,35,scripts/data_cleaning/QC/sample_metadata/geo_parse_brief/GSE184942_sample_metadata.csv,
+GSE261817,success,35,33,scripts/data_cleaning/QC/sample_metadata/geo_parse_brief/GSE261817_sample_metadata.csv,
+GSE53697,success,17,36,scripts/data_cleaning/QC/sample_metadata/geo_parse_brief/GSE53697_sample_metadata.csv,
+GSE313307,success,202,34,scripts/data_cleaning/QC/sample_metadata/geo_parse_brief/GSE313307_sample_metadata.csv,

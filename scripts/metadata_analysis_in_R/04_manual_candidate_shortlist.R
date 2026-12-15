@@ -23,7 +23,7 @@
 #   - Does not treat GEO sample counts as donor counts.
 #
 # Input:
-#   metadata/GEO_metadata_559_clean/
+#   metadata/GEO_metadata_560_clean/
 #   bulk_candidate_screening.tsv
 #
 # Outputs:
@@ -38,13 +38,13 @@
 
 input_file <- file.path(
   "metadata",
-  "GEO_metadata_559_clean",
+  "GEO_metadata_560_clean",
   "bulk_candidate_screening.tsv"
 )
 
 output_dir <- file.path(
   "metadata",
-  "GEO_metadata_559_clean"
+  "GEO_metadata_560_clean"
 )
 
 output_file <- file.path(

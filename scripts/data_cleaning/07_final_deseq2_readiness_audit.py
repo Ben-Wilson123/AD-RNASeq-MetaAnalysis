@@ -23,7 +23,7 @@ STUDIES = {
     },
     "GSE159699": {
         "matrix": "GSE159699/counts/GSE159699_summary_count.star.txt.gz",
-        "covariates": ["age_years", "sex"],
+        "covariates": ["age_years"],
         "fractional_rounding_approved": False,
         "provenance_note": "STAR summary count matrix; primary comparison excludes young controls.",
     },

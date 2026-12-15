@@ -6,7 +6,7 @@
 #   metadata/gds_result.txt
 #
 # Output:
-#   metadata/GEO_metadata_559_clean/study_screening.tsv
+#   metadata/GEO_metadata_560_clean/study_screening.tsv
 #
 # Purpose:
 #   Parse the existing GEO search results into one compact
@@ -26,7 +26,7 @@ input_file <- file.path(
 
 output_dir <- file.path(
   "metadata",
-  "GEO_metadata_559_clean"
+  "GEO_metadata_560_clean"
 )
 
 output_file <- file.path(

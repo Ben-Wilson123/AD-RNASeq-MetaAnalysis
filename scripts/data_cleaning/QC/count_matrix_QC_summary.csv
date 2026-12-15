@@ -1,0 +1,7 @@
+label,rows,columns,gene_column,duplicate_gene_ids,selected_columns,missing_values,negative_values,fractional_values,minimum,maximum,integer_valued
+GSE53697,19185,36,GeneID,0,17,0.0,0.0,46308.0,0.0,464909.0,False
+GSE159699,27130,31,refGene,0,30,0.0,0.0,0.0,0.0,574831.0,True
+GSE163877,58825,8,Unnamed: 0,0,7,0.0,0.0,0.0,0.0,1130304.0,True
+GSE184942,50868,24,gene_id,0,10,0.0,0.0,0.0,0.0,3943039.0,True
+GSE313307_raw,60230,203,Unnamed: 0,0,202,0.0,0.0,2556459.0,0.0,4880920.0,False
+GSE313307_normalised,16593,203,Unnamed: 0,0,0,,,,,,
