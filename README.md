@@ -22,9 +22,7 @@ The initial dataset search in GEO identified 560 GEO Series potentially relevant
 - Availability of relevant sample metadata, including diagnosis, age, sex, tissue or brain region, and sample identifiers
 - Independent biological donors
 
-Age 65 and older was preferred, but was not treated as an absolute inclusion requirement.
-
-Potential candidates underwent additional review to evaluate count availability in NCBI. Final judgment calls were made by Benjamin Wilson based on count and metadata availability.
+Age 65 and older was preferred. Potential candidates underwent additional review to evaluate count availability in NCBI. Final judgment calls were made by Benjamin Wilson based on count and metadata availability.
 
 **Scripts used for GEO discovery and screening:**
 
