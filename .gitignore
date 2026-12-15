@@ -30,8 +30,6 @@ data/processed/
 
 # RStudio
 .Rproj.user/
-# Downloaded GEO source data (retain locally; retrieve using scripts)
-/AD Datasets/
 
 # DESeq2 input count matrices (regenerable from preparation workflow)
 /DESeq2_inputs/*/counts.tsv.gz
